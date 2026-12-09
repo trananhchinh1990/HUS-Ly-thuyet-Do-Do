@@ -1,0 +1,242 @@
+% !TEX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!50!black]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\newtcolorbox{dn}[1][]{colback=blue!4,colframe=blue!50!black,fonttitle=\bfseries,title=Định nghĩa,#1}
+\newtcolorbox{vd}[1][]{colback=green!4,colframe=green!40!black,fonttitle=\bfseries,title=Ví dụ,#1}
+\newtcolorbox{luuy}[1][]{colback=orange!8,colframe=orange!70!black,fonttitle=\bfseries,title=Lưu ý khi soạn lại,#1}
+\newtcolorbox{kq}[1][]{colback=red!4,colframe=red!60!black,fonttitle=\bfseries,title=Kết quả,#1}
+
+\newcommand{\1}{\mathbf 1}
+\DeclareMathOperator{\limsupset}{\overline{\lim}}
+\DeclareMathOperator{\liminfset}{\underline{\lim}}
+
+\title{\textbf{LÝ THUYẾT ĐỘ ĐO VÀ TÍCH PHÂN}\\[4pt]\large Buổi 1 --- Chương 1: Vành, đại số và độ đo}
+\author{Ghi chép: ZetaFlyer}
+\date{Soạn lại từ vở ghi, 09/12/2026}
+
+\begin{document}
+\maketitle
+
+\begin{tcolorbox}[colback=gray!8,colframe=gray!60,title=Ba câu hỏi cần đặt ra với mỗi định lý (thầy dặn)]
+\begin{itemize}[nosep]
+  \item Bài toán/định lý nói về cái gì?
+  \item Sử dụng cái gì?
+  \item Xử lý, áp dụng như thế nào?
+\end{itemize}
+\end{tcolorbox}
+
+\section*{Chương 1. Vành, đại số và độ đo}
+
+%==========================================================
+\section{Tập hợp: giới hạn trên và giới hạn dưới của dãy tập}
+
+Cho dãy các tập $A_n\subset X$ và hàm chỉ tiêu $f_n=\1_{A_n}$. Khi đó
+\[
+  \liminf f_n=\1_{C},\qquad \limsup f_n=f=\1_{B},
+\]
+trong đó $B=\limsup A_n$ và $C=\liminf A_n$.
+
+\subsection{Giới hạn trên $B=\limsup A_n$}
+
+Với $x\in B$ ta có $\limsup f_n(x)=1$, suy ra tồn tại dãy con $n_k\to\infty$ sao cho $f_{n_k}(x)=1$, tức là
+\[
+  f_{n_k}(x)=1 \iff x\in A_{n_k}.
+\]
+Ngược lại, $x\in B$ nếu tồn tại $n_k\to\infty$ để $x\in A_{n_k}$. Do đó
+\begin{kq}
+\[
+  x\in\limsup A_n \iff \forall N,\ \exists n>N:\ f_n(x)=1 \iff \forall N,\ \exists n>N:\ x\in A_n,
+\]
+tức là $x$ thuộc vô hạn các tập $A_n$.
+\[
+  \limsup A_n=\bigcap_{N}\bigcup_{n>N}A_n .
+\]
+\end{kq}
+
+\subsection{Giới hạn dưới $C=\liminf A_n$}
+
+Với $x\in C$ ta có $\liminf f_n(x)=1$, tức là tồn tại $N$ sao cho $f_n(x)=1$ với mọi $n>N$. Do đó
+\begin{kq}
+\[
+  x\in\liminf A_n \iff \exists N:\ \forall n>N,\ x\in A_n,
+  \qquad
+  \liminf A_n=\bigcup_{N}\bigcap_{n>N}A_n .
+\]
+\end{kq}
+
+\begin{luuy}
+Trong vở, dòng cuối của khung đỏ ghi ``$\forall N,\ \exists n,\ x\in A_n$''. Đúng phải là $\exists n>N$ (nếu không có $n>N$ thì điều kiện luôn đúng và không phân biệt được gì). Ở đây đã sửa thành $\exists n>N$.
+\end{luuy}
+
+%==========================================================
+\section{Dàn (lattice)}
+
+\subsection{Quan hệ thứ tự}
+
+Trên mặt phẳng, với $\alpha_1=(a_1,b_1)$, $\alpha_2=(a_2,b_2)$ ta đặt
+\[
+  \alpha_1\le\alpha_2 \iff a_1\le a_2 \ \text{ và }\ b_1\le b_2 .
+\]
+(Đây là quan hệ thứ tự \emph{riêng phần}: có những cặp điểm không so sánh được.)
+
+\begin{dn}[title={Cận trên, cận trên đúng}]
+Cho $A\subset X$, $a\in X$. Phần tử $a$ gọi là \emph{cận trên} của $A$ nếu mọi $x\in A$ đều so sánh được với $a$ và $x\le a$.
+Cận trên nhỏ nhất của $A$ gọi là \emph{cận trên đúng}, ký hiệu $a=\sup A$.
+\end{dn}
+
+\begin{vd}
+Với $A=\{\alpha_1,\alpha_2\}$, $\alpha_1=(a_1,b_1)$, $\alpha_2=(a_2,b_2)$ trong hình vẽ (có $a_1<a_2$, $b_2<b_1$):
+\[
+  \sup A=(a_2,b_1).
+\]
+Đó là đỉnh của góc phần tư phía trên-bên phải chứa cả hai điểm (vùng gạch chéo trong hình vở).
+\end{vd}
+
+\begin{dn}[title=Dàn]
+Một tập có thứ tự mà \emph{mọi tập con gồm 2 phần tử đều có cận trên đúng} gọi là một \emph{dàn} (lattice).
+\end{dn}
+
+\begin{vd}
+Gọi $D=\{f:A\to\mathbb R\}$ với thứ tự $f\le g \iff f(x)\le g(x),\ \forall x$. Đặt
+\[
+  H(x)=\max\{f(x),g(x)\},\qquad H=\sup(f,g).
+\]
+\end{vd}
+
+%==========================================================
+\section{Vành và đại số}
+
+\begin{dn}[title=Vành]
+Họ $R$ các tập hợp gọi là một \emph{vành} nếu thoả mãn:
+\begin{enumerate}[nosep,label=(\roman*)]
+  \item $\emptyset\in R$;
+  \item $A,B\in R \Rightarrow A\cup B\in R$;
+  \item $A,B\in R \Rightarrow A\setminus B\in R$ (phần khuyết).
+\end{enumerate}
+\end{dn}
+
+\textbf{Hệ quả.}
+\[
+  A\cap B=A\setminus(A\setminus B)\in R .
+\]
+
+\begin{dn}[title=Hiệu đối xứng]
+\[
+  A\,\triangle\,B=(A\setminus B)\cup(B\setminus A).
+\]
+(Phần gạch chéo trong hình hai đường tròn giao nhau, không kể phần chung.)
+\end{dn}
+
+\textbf{Giao của các vành.} Nếu $\{R_\lambda,\ \lambda\in I\}$ là họ các vành thì $\bigcap_{\lambda}R_\lambda$ cũng là một vành.
+
+\textbf{Quan hệ ``$\le$'' trên vành.} Với $A,B\in R$:
+\[
+  \sup(A,B)=A\cup B .
+\]
+
+%==========================================================
+\section{Nửa vành}
+
+\begin{dn}[title=Nửa vành]
+Cho $X$ là một tập bất kỳ. Lớp $S\subset 2^X$ gọi là \emph{nửa vành} nếu
+\begin{enumerate}[nosep,label=(\roman*)]
+  \item $\emptyset\in S$;
+  \item $A,B\in S \Rightarrow A\cap B\in S$;
+  \item $A,B\in S \Rightarrow A\setminus B=\bigcup_i C_i$ (hợp của các phần tử $C_i\in S$, hữu hạn và đôi một rời nhau).
+\end{enumerate}
+\end{dn}
+
+\begin{luuy}
+Dòng thứ hai trong vở viết ``$A,B\in S\Rightarrow A\cup B\in S$''. Định nghĩa chuẩn của nửa vành là $A\cap B\in S$ (nửa vành \emph{không} đóng với phép hợp: hợp hai đoạn rời nhau không phải là một đoạn). Ở đây đã sửa thành $A\cap B$. Điều kiện (iii) trong vở chỉ ghi ``hợp của các phần tử $\in S$''; bản chuẩn thêm ``hữu hạn, đôi một rời nhau''.
+\end{luuy}
+
+\begin{vd}[title=Ví dụ 1: một vành]
+\[
+  S=\Bigl\{\bigcup_i [a_i,b_i]\ :\ a_i\le b_i\Bigr\}
+\]
+là một vành. Với $A_1=\bigcup_i[a_i^1;b_i^1]$ và $A_2=\bigcup_j[a_j^2;b_j^2]$ thì $A_1\cup A_2$ và $A_1\setminus A_2$ vẫn là hợp các đoạn.
+\end{vd}
+
+\begin{vd}[title=Ví dụ 2: một nửa vành]
+$S=\{[a,b],\ a\le b\}$ là một nửa vành. Với $a<c<d<b$ thì $[a,b]\setminus[c,d)$ là hợp của các đoạn.
+\end{vd}
+
+\begin{luuy}
+Với đoạn đóng $[a,b]$ thì $[a,b]\setminus[c,d)=[a,c)\cup[d,b]$ có các đoạn nửa mở. Hình vẽ trong vở dùng đoạn $[\ ,\ )$, nên lớp chuẩn thường lấy là $\{[a,b),\ a\le b\}$. Ở đây giữ nguyên như vở, cần hỏi lại thầy cách ghi khi buổi sau.
+\end{luuy}
+
+%==========================================================
+\section{Đại số}
+
+\begin{dn}[title=Đại số]
+Một vành $R$ gọi là một \emph{đại số} nếu $X\in R$.
+\end{dn}
+
+%==========================================================
+\section{\texorpdfstring{$\sigma$}{σ}-vành và \texorpdfstring{$\sigma$}{σ}-đại số}
+
+(Thay ``hữu hạn'' thành ``đếm được''.)
+
+\begin{dn}[title=$\sigma$-vành]
+$R$ gọi là một $\sigma$-vành nếu có 2 tính chất của vành và
+\[
+  A_n\in R\ \Rightarrow\ \bigcup_{n=1}^{\infty}A_n\in R .
+\]
+Một $\sigma$-vành chứa $X$ gọi là một $\sigma$-đại số.
+\end{dn}
+
+\textbf{Điều kiện tương đương.} Thay điều kiện hợp đếm được bằng điều kiện
+\[
+  (*)\quad \text{họ } (A_i)\subset R \text{ đôi một rời nhau } (A_i\cap A_j=\emptyset,\ i\ne j)\ \Rightarrow\ \bigcup_i A_i\in R,
+\]
+thì ta vẫn được: \;\; $R$ là một vành $+\ (*)\ \Rightarrow\ R$ là một $\sigma$-vành.
+
+\begin{proof}[Chứng minh]
+Cho $(A_i)$ là họ bất kỳ các phần tử của $R$. Xây dựng họ $(B_i)$:
+\[
+  B_1=A_1,\qquad B_2=A_2\setminus A_1,\qquad \dots,\qquad B_n=A_n\setminus\bigcup_{i=1}^{n-1}A_i .
+\]
+Các $B_n\in R$ (vì $R$ là vành), đôi một rời nhau, và
+\[
+  \bigcup_i B_i=\bigcup_i A_i .
+\]
+Theo $(*)$, $\bigcup_i B_i\in R$, nên $\bigcup_i A_i\in R$.
+\end{proof}
+
+%==========================================================
+\section{Vành thu hẹp và \texorpdfstring{$\sigma$}{σ}-đại số sinh bởi một họ}
+
+\begin{vd}[title=Thu hẹp lên $Y\subset X$]
+Cho $R$ là một vành trên $X$, chọn $Y\subset X$. Khi đó
+\[
+  R'=\{\,Y\cap A\ :\ A\in R\,\}
+\]
+là một vành trên $Y$, vì
+\[
+  \bigcup_i (A_i\cap Y)=\Bigl(\bigcup_i A_i\Bigr)\cap Y .
+\]
+\end{vd}
+
+\begin{dn}[title=$\sigma$-đại số sinh bởi $\mathcal D$]
+Cho $\mathcal D$ là một họ bất kỳ các tập con của $X$. Có $\sigma$-đại số tự nhiên chứa $\mathcal D$ là $2^X$. $\sigma$-đại số sinh bởi $\mathcal D$, ký hiệu $\sigma(\mathcal D)$, là
+\[
+  \sigma(\mathcal D)=\bigcap\{\,R\ :\ R \text{ là } \sigma\text{-đại số chứa } \mathcal D\,\}.
+\]
+\end{dn}
+
+%==========================================================
+\section{Lớp đơn điệu}
+
+\emph{(Vở mới ghi tiêu đề ``Lớp đơn điệu'', phần nội dung để trống. Sẽ bổ sung khi có buổi sau.)}
+
+\end{document}
