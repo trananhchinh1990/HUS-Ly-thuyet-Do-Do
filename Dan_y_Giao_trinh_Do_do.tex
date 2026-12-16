@@ -23,6 +23,10 @@
 \newcommand{\cB}{\mathcal B}
 \newcommand{\cR}{\mathcal R}
 \newcommand{\cM}{\mathcal M}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\bt}[1]{\par\medskip\noindent\textbf{Bài tập #1.}~}
 
 \title{\textbf{LÝ THUYẾT ĐỘ ĐO VÀ TÍCH PHÂN}\\[4pt]\large Dàn ý theo mục lục giáo trình (bản nháp)}
 \author{ZetaFlyer}
@@ -32,7 +36,7 @@
 \maketitle
 
 \begin{tcolorbox}[colback=yellow!10,colframe=yellow!50!black,title=Về bản nháp này]
-Dàn ý soạn theo mục lục trong ảnh chụp giáo trình, khi chưa có nội dung sách. Phát biểu các định nghĩa và định lý là theo cách trình bày thông dụng của lý thuyết độ đo; ký hiệu, điều kiện và thứ tự sẽ được hiệu chỉnh theo giáo trình của giáo sư. Tên các mục của Chương 2 và Chương 3 đọc từ chữ mờ xuyên trang trong ảnh nên cần đối chiếu lại.
+Dàn ý soạn theo mục lục trong ảnh chụp giáo trình, khi chưa có nội dung sách. Phát biểu các định nghĩa và định lý là theo cách trình bày thông dụng của lý thuyết độ đo; ký hiệu, điều kiện và thứ tự sẽ được hiệu chỉnh theo giáo trình của giáo sư. Mục 1.10 và phần Bài tập Chương 1 đã chép theo các trang sách (trang 52--57). Tên các mục của Chương 2 và Chương 3 đọc từ chữ mờ xuyên trang trong ảnh nên cần đối chiếu lại.
 \end{tcolorbox}
 
 \tableofcontents
@@ -207,17 +211,129 @@ Làm tương tự mục 1.8, thay khoảng bởi hình hộp $(a_1,b_1]\times\cd
 Hai ý chính: tồn tại tập không đo được theo Lebesgue (tập Vitali, dùng tiên đề chọn); và lực lượng của $\cB(\R)$ là continuum, trong khi lực lượng của họ các tập đo được Lebesgue là $2^{\mathfrak c}$, nên có tập đo được Lebesgue nhưng không là tập Borel.
 
 %----------------------------------------------------------
-\subsection{Độ đo dấu \quad (chữ mờ trong ảnh, cần xác nhận tên mục)}
+\subsection{Độ đo dấu}
 
-Nếu đúng là độ đo dấu (độ đo có dấu), nội dung thường gồm:
+Nội dung (đối chiếu trang 52 của sách):
 \begin{itemize}[nosep]
   \item Định nghĩa: $\nu:\cA\to(-\infty,+\infty]$ (hoặc $[-\infty,+\infty)$), $\nu(\emptyset)=0$, cộng tính đếm được.
-  \item Định lý phân tích Hahn: $X=P\cup N$ rời nhau, $\nu\ge0$ trên mọi tập con đo được của $P$, $\nu\le0$ trên mọi tập con đo được của $N$.
-  \item Phân tích Jordan: $\nu=\nu^+-\nu^-$.
+  \item Định lý 1.10.5 (phân tích Hahn): $X=P\cup N$ rời nhau, $\nu\ge0$ trên mọi tập con đo được của $P$, $\nu\le0$ trên mọi tập con đo được của $N$.
 \end{itemize}
 
-\subsection*{Bài tập Chương 1}
-Bổ sung sau khi có giáo trình.
+\begin{dl}[title=Định lý 1.10.6 (Khai triển Jordan)]
+Cho $\mu$ là một độ đo dấu thì tồn tại hai độ đo $\mu^+,\mu^-$ sao cho $\mu=\mu^+-\mu^-$. Hơn nữa, độ đo $\mu^-$ luôn hữu hạn. Nếu $\mu$ hữu hạn (tương ứng $\sigma$-hữu hạn) thì $\mu^+$ hữu hạn (tương ứng $\sigma$-hữu hạn).
+\end{dl}
+
+Độ đo $|\mu|=\mu^++\mu^-$ gọi là \textbf{tổng biến phân} (hay biến phân toàn phần) của $\mu$.
+
+\subsection*{Bài tập Chương 1 (chép từ giáo trình)}
+
+\bt{1.1} Đặt $f_n(x)=\1_{A_n}(x)$ là hàm chỉ tiêu của tập $A_n$. Hãy liên hệ các khái niệm $\limsup$, $\liminf$ và $\lim$ của tập hợp với các khái niệm tương ứng của dãy $(f_n)$.
+
+\bt{1.2} Trong không gian $\R^2$ ta xác định quan hệ hai ngôi: cho $x=(x_1,x_2)$ và $y=(y_1,y_2)$,
+\[ x\le y\iff x_1\le y_1,\ x_2\le y_2. \]
+Chứng minh $(\R^2,\le)$ là một dàn. Tìm $\sup\{x,y\}$ và $\inf\{x,y\}$.
+
+\bt{1.3} Cho $X$ là một tập hợp và $2^X$ là họ các tập con của $X$. Ta xác định quan hệ $\le$ trên $2^X$ theo quan hệ bao hàm như sau: $A\le B\Leftrightarrow A\subseteq B$. Khi đó ``$\le$'' là quan hệ thứ tự bộ phận trên $2^X$ và $(2^X,\le)$ là một dàn.
+
+\bt{1.4} Chứng minh rằng lớp các tập $A\subset X$ sao cho $A$ hoặc $A^c$ hữu hạn tạo thành một đại số. Lớp các tập $A\subset X$ sao cho $A$ hoặc $A^c$ không quá đếm được tạo thành một $\sigma$-đại số.
+
+\bt{1.5} Hãy chỉ ra $\sigma$-đại số, $\sigma$-vành và lớp đơn điệu sinh bởi $\cE$ nếu $\cE$ được mô tả như sau:
+\begin{enumerate}[nosep]
+  \item Cho $X$ là một tập hợp và $P$ là một hoán vị của $X$ (tức $P$ là một song ánh từ $X$ lên chính nó); tập $A\subset X$ được gọi là bất biến đối với $P$ nếu $P(A)=A$; còn $\cE$ là lớp các tập bất biến đối với $P$.
+  \item $X=\R^3$; tập $A$ được gọi là tập trụ nếu như $(x,y,z)\in A$ thì $(x,y,z')\in A$ với mọi $z'\in\R$; chọn $\cE$ là lớp các tập trụ.
+  \item $X=\R^2$ còn $\cE$ là lớp các tập hợp có thể phủ được bởi không quá đếm được các đường thẳng song song với trục hoành.
+\end{enumerate}
+
+\bt{1.6} Cho $\cD$ là họ tất cả các tập con của $X$ chỉ chứa đúng một phần tử. Hãy tìm vành (tương ứng: đại số, $\sigma$-đại số, lớp đơn điệu) sinh ra bởi $\cD$. Hãy giải bài tập khi $\cD$ là họ tất cả các tập con của $X$ chỉ chứa đúng hai phần tử.
+
+\bt{1.7} Cho $X,Y$ là hai tập hợp bất kỳ và $T:X\to Y$ là một ánh xạ.
+\begin{enumerate}[nosep]
+  \item Giả sử $\cB$ là một vành (đại số, $\sigma$-vành, $\sigma$-đại số) trên $Y$. Chỉ ra rằng $T^{-1}(\cB)$ là một vành (đại số, $\sigma$-vành, $\sigma$-đại số) trên $X$.
+  \item Giả sử $\cA$ là một vành (đại số, $\sigma$-vành, $\sigma$-đại số) trên $X$. Chỉ ra rằng $\cB=\{B\subset Y:\ T^{-1}(B)\in\cA\}$ là một vành (đại số, $\sigma$-vành, $\sigma$-đại số) trên $Y$.
+  \item Giả sử $\cA$ là một vành (đại số, $\sigma$-vành, $\sigma$-đại số) trên $X$. Khi đó $T(\cA)=\{T(A):A\in\cA\}$ có nhất thiết là một vành (đại số, $\sigma$-vành, $\sigma$-đại số) trên $Y$ hay không. Hợp của hai vành (đại số, $\sigma$-vành, $\sigma$-đại số) trên một tập hợp có nhất thiết là vành (đại số, $\sigma$-vành, $\sigma$-đại số) hay không.
+\end{enumerate}
+
+\bt{1.8} Cho $\mu$ là một độ đo trên không gian đo $(X,\cA)$.
+\begin{enumerate}[label=\alph*),nosep]
+  \item Nếu $A,B\in\cA$ thì $\mu(A\cup B)+\mu(A\cap B)=\mu(A)+\mu(B)$.
+  \item Nếu $A_i\in\cA$, $i=1,\ldots,n$ và $\mu\bigl(\bigcup_{i=1}^nA_i\bigr)<\infty$ thì
+  \[ \mu\Bigl(\bigcup_{i=1}^nA_i\Bigr)=\sum_{i=1}^n\mu(A_i)-\sum_{i<j}\mu(A_i\cap A_j)+\cdots+(-1)^{n-1}\mu\Bigl(\bigcap_{i=1}^nA_i\Bigr). \]
+\end{enumerate}
+
+\bt{1.9} Nếu $\mu$ là hàm tập không âm, cộng tính trên vành $\cA$ thì $\mu$ hữu hạn cộng tính. Hãy chứng minh phát biểu này khi $\cA$ chỉ là một nửa vành.
+
+\bt{1.10} Giả sử lớp các tập con $\cA_0$ của $X$ tạo thành nửa vành và $X\in\cA_0$. Cho $\mu_1$ và $\mu_2$ là hai độ đo trên $\sigma(\cA_0)$ sao cho $\mu_1(A)\le\mu_2(A)$ với mọi $A\in\cA_0$. Chứng minh rằng $\mu_1(A)\le\mu_2(A)$ với mọi $A\in\sigma(\cA_0)$.
+
+\bt{1.11} Ta gọi $\cA$ là \emph{nửa vành mạnh} nếu như $\emptyset\in\cA$; đóng đối phép giao; nếu $A,B\in\cA$ và $A\subset B$ thì tồn tại các tập $A_0,A_1,\ldots,A_n$ của $\cA$ sao cho $A=A_0\subset A_1\subset\cdots\subset A_n=B$ và $A_k\setminus A_{k-1}\in\cA$ với mọi $k=1,\ldots,n$.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item Chỉ ra lớp các hình hộp giới nội trong $\R^d$ là một nửa vành mạnh.
+  \item Chỉ ra thí dụ một nửa vành không phải là một nửa vành mạnh.
+  \item Hàm tập $\mu$ xác định trên $\cA$ được gọi là cộng tính theo cặp nếu $A,B\in\cA$ và $A\cap B=\emptyset$ thì $\mu(A\cup B)=\mu(A)+\mu(B)$. Chỉ ra rằng nếu $\mu$ cộng tính theo cặp trên nửa vành mạnh thì nó hữu hạn cộng tính. Chỉ ra thí dụ hàm cộng tính theo cặp trên nửa vành nhưng không hữu hạn cộng tính.
+\end{enumerate}
+
+\bt{1.12} Cho $\cD$ là một nửa vành và hàm tập hữu hạn cộng tính trên $\cD$, lấy giá trị trên $[0,\infty]$ với $\mu(\emptyset)=0$. Giả sử $A,A_1,\ldots,A_n\in\cD$. Chứng minh rằng nếu $A\subset\bigcup_{k=1}^nA_k$ thì $\mu(A)\le\sum_{k=1}^n\mu(A_k)$. Nếu giả thiết $A_1,\ldots,A_n$ đôi một không giao nhau và $\bigcup_{k=1}^nA_k\subset A$ thì $\sum_{k=1}^n\mu(A_k)\le\mu(A)$.
+
+\bt{1.13} Cho $\cD_0$ là một nửa vành sinh ra $\sigma$-vành $\cD$ và $\mu$ là độ đo $\sigma$-hữu hạn xác định trên $\cD_0$. Khi đó,
+\begin{enumerate}[label=(\roman*),nosep]
+  \item Nếu $B\in\cD$ và $\varepsilon>0$ thì tồn tại hữu hạn hoặc đếm được các tập $A_1,A_2,\ldots$ của $\cD_0$ đôi một không giao nhau sao cho $B\subset\bigcup_kA_k$ và $\mu\bigl(\bigcup_kA_k\setminus B\bigr)<\varepsilon$.
+  \item Nếu $B\in\cD$ và $\varepsilon>0$; $\mu(B)<\infty$ thì tồn tại hữu hạn các tập $A_1,A_2,\ldots,A_n$ của $\cD_0$ đôi một không giao nhau sao cho $B\subset\bigcup_{k=1}^nA_k$ và $\mu\bigl(\bigcup_{k=1}^nA_k\setminus B\bigr)<\varepsilon$.
+  \item Chỉ ra nếu thiếu giả thiết $\sigma$-hữu hạn của $\mu$ thì (i) có thể không còn đúng.
+\end{enumerate}
+
+\bt{1.14} Cho $\mu$ là một độ đo trên vành $\cA$. Trên $\cA$ ta xác định quan hệ $E\sim F$ nếu và chỉ nếu $\mu(E\triangle F)=0$.
+\begin{enumerate}[label=\arabic*),nosep]
+  \item Chứng minh quan hệ được định nghĩa như vậy là quan hệ tương đương. Nếu $E\sim F$ thì $\mu(E)=\mu(F)=\mu(E\cap F)$.
+  \item Lớp các tập hợp $E$ của $\cA$ sao cho $E\sim\emptyset$ có tạo thành một vành không?
+\end{enumerate}
+
+\bt{1.15} Cho $\mu$ là một độ đo hữu hạn trên vành $\cA$. Trên $\cA$ ta định nghĩa $\rho(E,F)=\mu(E\triangle F)$.
+\begin{enumerate}[label=\alph*),nosep]
+  \item Chứng minh $\rho$ là một giả metric trên $\cA$.
+  \item Với quan hệ tương đương trong bài tập 1.14, $\rho$ sẽ cảm sinh một khoảng cách $\bar\rho$ trên $\cA/\!\sim$. Chứng minh nếu $\cA$ là một $\sigma$-vành thì $(\cA/\!\sim,\bar\rho)$ là không gian metric đầy đủ.
+\end{enumerate}
+Hãy mở rộng kết quả trên khi $\mu$ là một độ đo ngoài trên $X$.
+
+\bt{1.16} Cho độ đo $\mu$ trên vành $\cA$. Tập $A\in\cA$ được gọi là một \emph{nguyên tử} nếu $\mu(A)>0$ và nếu $B\subset A$; $B\in\cA$ thì hoặc $\mu(B)=0$ hoặc $\mu(A\setminus B)=0$. Chứng minh rằng nếu $C\in\cA$ và $0<\mu(C)<\infty$ thì với mọi $\mu(C)>r>0$, tồn tại tập $A\subset C$; $A\in\cA$ để cho $A$ một nguyên tử có độ đo $>r$ hoặc $0<\mu(A)\le r$.
+
+\bt{1.17} Cho độ đo $\mu$ không có nguyên tử trên vành $\cA$. Chứng minh rằng với mỗi tập $C\in\cA$ và $\varepsilon>0$, tồn tại một phân hoạch của tập $C$ thành các tập $(B_i)_{i\in\N}$ sao cho $B_i\in\cA$ và $\mu(B_i)<\varepsilon$ với mọi $i\in\N$.
+
+\bt{1.18} Nếu $\mu$ là độ đo không có nguyên tử trên vành $\cA$ thì miền giá trị của độ đo $\mu$ lấp đầy đoạn $[0,\alpha]$ với $\alpha=\sup\{\mu(A):A\in\cA\}$.
+
+\bt{1.19} Nếu $\mu^*$ là độ đo ngoài trên các tập con của $X$ và nếu ít nhất một trong hai tập $E$ hoặc $F$ là $\mu^*$-đo được thì $\mu^*(E)+\mu^*(F)=\mu^*(E\cup F)+\mu^*(E\cap F)$.
+
+\bt{1.20}
+\begin{enumerate}[label=(\alph*),nosep]
+  \item Cho $A\subset X$. Nếu $\mu^*$ là độ đo ngoài trên $X$ và $\mu^*_A(E)=\mu^*(E\cap A)$ thì $\mu^*_A$ là một độ đo ngoài trên $X$.
+  \item Nếu $\mu^*_n$ là một dãy các độ đo ngoài thì $\mu^*(E)=\sum_n\mu^*_n(E)$ hoặc $\mu^*(E)=\sup_n\mu^*_n(E)$ đều là các độ đo ngoài. Độ đo $m^*(E)=\inf_n\mu^*_n(E)$ có nhất thiết là độ đo ngoài không?
+\end{enumerate}
+
+\bt{1.21} Giả sử $\Omega(X)$ là tập hợp các hàm lấy giá trị thực, xác định trên tập $X$ và $\cL\subset\Omega(X)$ là một dàn véc tơ với quan hệ thứ tự thông thường: $f,g\in\cL$ thì $f\vee g=\max\{f,g\}\in\cL$; $f\wedge g=\min\{f,g\}\in\cL$. Cho $\Lambda$ là một phiếm hàm tuyến tính lấy giá trị thực, xác định trên $\cL$ sao cho $\Lambda(f)\ge0$ nếu $f\ge0$. Giả sử $\Lambda$ liên tục từ phía trên tại $0$; tức là nếu $f_n\downarrow0$ (theo từng điểm) thì $\Lambda(f_n)\downarrow0$.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item Nếu $f,g\in\cL$ và $f\le g$ thì ta định nghĩa ``khoảng'' $(f,g]$ là tập hợp
+  \[ (f,g]=\{(x,t):\ f(x)<t\le g(x),\ x\in X\}. \]
+  Chỉ ra rằng tập hợp các khoảng như vậy tạo thành một nửa vành $\cA_0$.
+  \item Xác định hàm tập $\mu_0$ xác định trên $\cA_0$ cho bởi $\mu_0(f,g]=\Lambda(g-f)$. Chỉ ra rằng $\mu_0$ là hữu hạn cộng tính trên $\cA_0$ và $\sigma$-cộng tính dưới.
+\end{enumerate}
+
+\bt{1.22} Cho $\mu_F$ là độ đo Lebésgue--Stieltjes trên $\R$ kết hợp với hàm $F$. Hãy tìm tất cả các nguyên tử của $\mu_F$. Hãy giải bài toán cho độ đo Lebésgue--Stieltjes kết hợp với hàm $F$ trên $\R^d$.
+
+\bt{1.23} Cho $A\in\cB(\R)$; $\lambda(A)>0$ và $0<\theta<1$. Chỉ ra rằng tồn tại khoảng mở $I$ sao cho $\lambda(A\cap I)\ge\theta\lambda(I)$.
+
+\bt{1.24} Cho $A\in\cB(\R)$; $\lambda(A)>0$. Chứng minh gốc tọa độ là điểm trong của tập hiệu $D(A)=\{x-y:\ x,y\in A\}$. \emph{(Hướng dẫn: chọn $I$ là khoảng nói đến trong bài tập 1.23 với $\theta=\tfrac14$; giả sử $|z|<\lambda(I)/2$. Vì $A\cap I$ và $A\cap I+z$ được chứa trong một khoảng có độ dài nhỏ hơn $3\lambda(I)/2$ nên chúng rời nhau, do vậy $z\in D(A)$.)}
+
+\bt{1.25} Cho $\mu$ là độ đo trên không gian metric khả ly, đầy đủ. Chứng minh rằng với mỗi tập Borel $A$ với $\mu(A)<\infty$ và $\varepsilon>0$, tồn tại tập compact $K\subset A$ sao cho $\mu(A\setminus K)<\varepsilon$.
+
+\bt{1.26} Cho $\mu$ không âm, hữu hạn cộng tính trên $\cB(\R^d)$ và $\mu(\R^d)<\infty$. Giả sử rằng $\mu(A)=\sup\mu(K)$ với supremum chạy trên các tập compact chứa trong $A$. Chứng minh rằng $\mu$ là $\sigma$-cộng tính.
+
+\bt{1.27} Giả sử $\mu$ là độ đo hữu hạn, không có nguyên tử trên $\cB(\R^d)$. Cho $A$ sao cho $\mu(A)>0$. Chứng minh tồn tại tập compact, không đếm được chứa trong $A$ sao cho $\mu(K)>0$.
+
+\bt{1.28} Một tập hợp bị chặn trên đường thẳng thực sẽ có độ đo ngoài hữu hạn. Ngược lại có đúng không?
+
+\bt{1.29} Nếu $A\subset[0,1]$ có $\lambda(A)>\tfrac12$ thì $A$ chứa tập $B$ có $\lambda(B)>0$ và $B$ đối xứng qua điểm giữa của $[0,1]$.
+
+\bt{1.30} Một tập $A$ trên đường thẳng có độ đo $0$ khi và chỉ khi có thể tìm được dãy khoảng $\Delta_n$ với $\sum_{n=1}^\infty\lambda(\Delta_n)<\infty$ và nếu $x\in A$ thì $x$ thuộc vô số khoảng $\Delta_n$.
+
+\bt{1.31} Tập $A\subset[0,1]$ được gọi là \emph{không đâu trù mật} nếu bất cứ khoảng mở nào của $[0,1]$ đều chứa một khoảng mở không chứa điểm nào của $A$. Hãy xây dựng tập không đâu trù mật có độ đo Lebésgue dương. \emph{(Hướng dẫn: Chọn dãy số dương $a_k$ sao cho $\sum_ka_k<1$. Rút khỏi đoạn $[0,1]$ một khoảng $\Delta_1$ có độ dài $a_1$ và có cùng điểm giữa với nó, rồi bỏ khỏi hai đoạn còn lại các khoảng $\Delta_{11}$ và $\Delta_{12}$ có cùng điểm giữa với chúng và có độ dài $a_2/2$. Tiếp tục cách làm ta nhận được tập còn lại thỏa mãn yêu cầu bài toán.)}
 
 %==========================================================
 \section*{Chương 2. Hàm đo được}
