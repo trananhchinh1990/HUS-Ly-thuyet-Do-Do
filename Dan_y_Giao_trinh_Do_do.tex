@@ -36,7 +36,7 @@
 \maketitle
 
 \begin{tcolorbox}[colback=yellow!10,colframe=yellow!50!black,title=Về bản nháp này]
-Dàn ý theo cấu trúc mục lục giáo trình. Nội dung các định nghĩa, định lý và bài tập được viết lại theo toán học chuẩn, không sao chép nguyên văn sách. Tên các mục của Chương 2 và Chương 3 đọc từ chữ mờ xuyên trang trong ảnh nên cần đối chiếu lại với mục lục.
+Dàn ý theo cấu trúc mục lục giáo trình (4 chương). Nội dung các định nghĩa, định lý, ví dụ và bài tập được viết theo toán học chuẩn, không sao chép nguyên văn sách. Phần Bài tập của Chương 2, 3, 4 chưa soạn.
 \end{tcolorbox}
 
 \tableofcontents
@@ -346,21 +346,81 @@ Tồn tại $P,N\in\cA$ rời nhau, $X=P\cup N$, sao cho $\nu(E)\ge0$ với mọ
 %==========================================================
 \section*{Chương 2. Hàm đo được}
 \addcontentsline{toc}{section}{Chương 2. Hàm đo được}
+\renewcommand{\thesubsection}{2.\arabic{subsection}}
+\setcounter{subsection}{0}
 
-\begin{description}[leftmargin=1.2cm,style=nextline]
-  \item[2.1 Ánh xạ đo được] $f:(X,\cA)\to(Y,\cB)$ đo được nếu $f^{-1}(B)\in\cA$ với mọi $B\in\cB$. Chỉ cần kiểm tra trên họ sinh của $\cB$.
-  \item[2.2 Hàm đo được] $f:X\to\overline\R$ đo được nếu $\{f>a\}\in\cA$ với mọi $a\in\R$ (các dạng $\ge,<,\le$ tương đương).
-  \item[2.3 Các phép toán trên hàm đo được] Tổng, tích, $\max$, $\min$, $|f|$, $\sup$, $\inf$, $\limsup$, $\liminf$ của dãy hàm đo được vẫn đo được.
-  \item[2.4 Cấu trúc hàm đo được] Hàm đơn giản $\sum c_i\1_{A_i}$; mọi hàm đo được không âm là giới hạn tăng của dãy hàm đơn giản không âm.
-  \item[2.5 Hội tụ điểm]
-    \begin{itemize}[nosep]
-      \item 2.5.1 Tính chất hầu khắp nơi.
-      \item 2.5.2 Hội tụ hầu khắp nơi.
-      \item 2.5.3 Hội tụ đều hầu khắp nơi (liên quan định lý Egorov).
-    \end{itemize}
-  \item[2.6 Hội tụ theo độ đo] $f_n\to f$ theo độ đo nếu $\mu(\{|f_n-f|\ge\varepsilon\})\to0$ với mọi $\varepsilon>0$.
-  \item[2.7 Hội tụ hầu khắp nơi và hội tụ theo độ đo trên tập hữu hạn độ đo] Quan hệ giữa hai loại hội tụ: trên tập có độ đo hữu hạn, hội tụ hầu khắp nơi kéo theo hội tụ theo độ đo; hội tụ theo độ đo thì có dãy con hội tụ hầu khắp nơi (Riesz).
-\end{description}
+\subsection{Ánh xạ đo được}
+\begin{dn}
+Cho $(X,\cA)$ và $(Y,\cB)$. Ánh xạ $f:X\to Y$ gọi là \textbf{đo được} (đối với $\cA,\cB$) nếu $f^{-1}(B)\in\cA$ với mọi $B\in\cB$.
+\end{dn}
+\begin{itemize}[nosep]
+  \item Chỉ cần kiểm tra trên họ sinh: nếu $\cB=\sigma(\mathcal G)$ và $f^{-1}(G)\in\cA$ với mọi $G\in\mathcal G$ thì $f$ đo được (vì $\{B:\ f^{-1}(B)\in\cA\}$ là $\sigma$-đại số chứa $\mathcal G$).
+  \item Hợp thành của hai ánh xạ đo được là đo được.
+  \item Ánh xạ liên tục giữa hai không gian metric là đo được đối với các $\sigma$-đại số Borel.
+\end{itemize}
+
+\subsection{Hàm đo được}
+Hàm $f:X\to\overline\R$ đo được nếu đo được đối với $\cA$ và $\cB(\overline\R)$. Tương đương: $\{f>a\}\in\cA$ với mọi $a\in\R$ (hoặc thay bằng $\ge,<,\le$).
+\begin{itemize}[nosep]
+  \item $\1_A$ đo được $\iff A\in\cA$.
+  \item $f$ đo được thì $f^+=\max\{f,0\}$, $f^-=\max\{-f,0\}$, $|f|$ đo được.
+\end{itemize}
+
+\subsection{Các phép toán trên hàm đo được}
+Nếu $f,g$ đo được (nhận giá trị thực) thì $f+g$, $fg$, $\max\{f,g\}$, $\min\{f,g\}$ đo được; $g\circ f$ đo được nếu $g$ đo được Borel. Với dãy $(f_n)$ đo được thì $\sup_nf_n$, $\inf_nf_n$, $\limsup f_n$, $\liminf f_n$ đo được; nếu $f_n\to f$ từng điểm thì $f$ đo được.
+
+\subsection{Cấu trúc hàm đo được}
+\begin{dn}
+\textbf{Hàm đơn giản} là hàm đo được nhận hữu hạn giá trị thực, tức $s=\sum_{i=1}^nc_i\1_{A_i}$ với $A_i\in\cA$ đôi một rời nhau.
+\end{dn}
+\begin{dl}[title=Xấp xỉ bằng hàm đơn giản]
+Mọi hàm đo được $f\ge0$ là giới hạn điểm của dãy hàm đơn giản tăng $0\le s_1\le s_2\le\cdots\uparrow f$, chẳng hạn
+\[
+  s_n=\sum_{k=1}^{n2^n}\frac{k-1}{2^n}\,\1_{\{(k-1)/2^n\le f<k/2^n\}}+n\,\1_{\{f\ge n\}}.
+\]
+Nếu $f$ bị chặn thì $s_n\to f$ đều. Hàm bất kỳ: $f=f^+-f^-$.
+\end{dl}
+\begin{vd}
+$f(x)=x$ trên $[0,1]$, $n=1$: $s_1=\dfrac{0}{2}\1_{[0,1/2)}+\dfrac12\1_{[1/2,1)}+1\cdot\1_{\{x\ge1\}}$, tức $s_1(x)=0$ với $x\in[0,\tfrac12)$, $s_1(x)=\tfrac12$ với $x\in[\tfrac12,1)$, $s_1(1)=1$. Ta có $s_1\le f$ ở mọi điểm.
+\end{vd}
+
+\subsection{Hội tụ điểm}
+\subsubsection*{2.5.1 Tính chất hầu khắp nơi}
+Một tính chất $P$ đúng \textbf{hầu khắp nơi} (h.k.n.) nếu tập các điểm mà $P$ sai nằm trong một tập có độ đo $0$. Quan hệ ``$f=g$ h.k.n.'' là quan hệ tương đương.
+
+\subsubsection*{2.5.2 Hội tụ hầu khắp nơi}
+$f_n\to f$ h.k.n. nếu $f_n(x)\to f(x)$ với mọi $x$ ngoài một tập độ đo $0$. Giới hạn là duy nhất sai khác một tập độ đo $0$. Tập các điểm mà $(f_n(x))$ hội tụ là $\{\limsup f_n=\liminf f_n\}$ nên đo được.
+
+\subsubsection*{2.5.3 Hội tụ đều hầu khắp nơi}
+\begin{dn}
+$f_n\to f$ \textbf{gần đều} nếu với mọi $\varepsilon>0$ tồn tại $E\in\cA$, $\mu(E)<\varepsilon$, sao cho $f_n\to f$ đều trên $X\setminus E$.
+\end{dn}
+\begin{dl}[title=Định lý Egorov]
+Nếu $\mu(X)<\infty$, $f_n,f$ hữu hạn h.k.n. và $f_n\to f$ h.k.n. thì $f_n\to f$ gần đều. (Chiều ngược lại đúng không cần $\mu(X)<\infty$: hội tụ gần đều kéo theo hội tụ h.k.n.)
+\end{dl}
+
+\subsection{Hội tụ theo độ đo}
+\begin{dn}
+$f_n\to f$ \textbf{theo độ đo} nếu với mọi $\varepsilon>0$: $\mu\bigl(\{|f_n-f|\ge\varepsilon\}\bigr)\to0$.
+\end{dn}
+\begin{dl}[title=Riesz]
+Nếu $f_n\to f$ theo độ đo thì có dãy con $(f_{n_k})$ hội tụ h.k.n. (và gần đều) về $f$.
+\end{dl}
+\begin{vd}
+\textbf{Hội tụ theo độ đo không kéo theo hội tụ h.k.n.} Trên $[0,1)$ với độ đo Lebesgue, đặt $I_{k,j}=[\tfrac{j-1}k,\tfrac jk)$, $j=1,\ldots,k$, và xếp các hàm $\1_{I_{k,j}}$ thành một dãy $(f_m)$ theo thứ tự $(1,1),(2,1),(2,2),(3,1),(3,2),(3,3),\ldots$.
+
+Với $0<\varepsilon\le1$: $\lambda(\{f_m\ge\varepsilon\})=\tfrac1k$ khi $f_m=\1_{I_{k,j}}$, và $k\to\infty$ khi $m\to\infty$, nên $f_m\to0$ theo độ đo.
+
+Với mỗi $x\in[0,1)$ và mỗi $k$ có đúng một $j$ với $x\in I_{k,j}$, nên $f_m(x)=1$ với vô hạn $m$; đồng thời $f_m(x)=0$ với vô hạn $m$ (các $j$ còn lại, $k\ge2$). Vậy $(f_m(x))$ không hội tụ tại bất kỳ $x$ nào. Dãy con $m\mapsto\1_{I_{k,1}}=\1_{[0,1/k)}$ hội tụ về $0$ tại mọi $x>0$, đúng như định lý Riesz.
+\end{vd}
+
+\subsection{Hội tụ hầu khắp nơi và hội tụ theo độ đo trên không gian metric}
+Xét các ánh xạ đo được $f_n,f:X\to Y$ với $(Y,d)$ là không gian metric khả ly (để $d(f_n,f)$ đo được). Các định nghĩa ở 2.5, 2.6 giữ nguyên với $|f_n-f|$ thay bằng $d(f_n,f)$.
+\begin{itemize}[nosep]
+  \item Nếu $\mu(X)<\infty$ và $f_n\to f$ h.k.n. thì $f_n\to f$ theo độ đo (từ định lý Egorov).
+  \item Nếu $f_n\to f$ theo độ đo thì có dãy con hội tụ h.k.n. (Riesz).
+  \item Giới hạn theo độ đo là duy nhất sai khác một tập độ đo $0$.
+\end{itemize}
 
 \subsection*{Bài tập Chương 2}
 Bổ sung sau khi có giáo trình.
@@ -368,24 +428,169 @@ Bổ sung sau khi có giáo trình.
 %==========================================================
 \section*{Chương 3. Tích phân}
 \addcontentsline{toc}{section}{Chương 3. Tích phân}
+\renewcommand{\thesubsection}{3.\arabic{subsection}}
+\setcounter{subsection}{0}
 
-\begin{description}[leftmargin=1.2cm,style=nextline]
-  \item[3.1 Mở đầu] Lý do cần tích phân Lebesgue: chia theo miền giá trị của hàm thay vì miền xác định.
-  \item[3.2 Tích phân Lebesgue] Dựng theo ba bước: hàm đơn giản $\int\sum c_i\1_{A_i}\,d\mu=\sum c_i\mu(A_i)$; hàm đo được không âm (sup trên các hàm đơn giản nhỏ hơn); hàm bất kỳ $f=f^+-f^-$.
-  \item[3.3 Tích phân trên một tập đo được] $\int_A f\,d\mu=\int f\1_A\,d\mu$.
-  \item[3.4 Tính chất hầu khắp nơi] Hai hàm bằng nhau hầu khắp nơi có cùng tích phân; $f\ge0$ và $\int f=0$ thì $f=0$ hầu khắp nơi.
-  \item[3.5 Mối liên hệ giữa tích phân Riemann và tích phân Lebesgue] Hàm khả tích Riemann thì khả tích Lebesgue, hai tích phân bằng nhau.
-  \item[3.6 Chuyển qua giới hạn dưới dấu tích phân Lebesgue] Ba định lý trung tâm: hội tụ đơn điệu, bổ đề Fatou, hội tụ bị chặn.
-  \item[3.7 Độ đo tích và định lý Fubini] Dựng $\mu\otimes\nu$ trên $\cA\otimes\cB$; Tonelli (hàm không âm) và Fubini (hàm khả tích) cho phép đổi thứ tự lấy tích phân.
-  \item[3.8 Tích phân coi như một hàm của tập hợp] $A\mapsto\int_A f\,d\mu$ là một độ đo; tính liên tục tuyệt đối.
-  \item[3.9 Định lý Radon--Nikodym] Nếu $\nu\ll\mu$ (và $\sigma$-hữu hạn) thì có $f\ge0$ với $\nu(A)=\int_A f\,d\mu$.
-  \item[3.10 Đạo hàm và tích phân trên $\R$]
-    \begin{itemize}[nosep]
-      \item 3.10.1 Đạo hàm theo kiểu Dini.
-    \end{itemize}
-\end{description}
+\subsection{Mở đầu}
+Tích phân Riemann chia miền xác định, tích phân Lebesgue chia miền giá trị: $\int f\,d\mu\approx\sum y_i\,\mu(\{y_i\le f<y_{i+1}\})$.
+\begin{vd}
+Hàm Dirichlet $f=\1_{\mathbb Q\cap[0,1]}$ trên $[0,1]$. Mọi đoạn chia đều chứa cả số hữu tỉ lẫn vô tỉ nên tổng Darboux trên bằng $1$ và tổng dưới bằng $0$: $f$ không khả tích Riemann. Theo Lebesgue, $\int f\,d\lambda=1\cdot\lambda(\mathbb Q\cap[0,1])=1\cdot0=0$.
+\end{vd}
+
+\subsection{Tích phân Lebesgue}
+Dựng theo ba bước (quy ước $0\cdot\infty=0$):
+\begin{enumerate}[nosep]
+  \item Hàm đơn giản $s=\sum c_i\1_{A_i}\ge0$: $\int s\,d\mu=\sum c_i\mu(A_i)$.
+  \item Hàm đo được $f\ge0$: $\int f\,d\mu=\sup\bigl\{\int s\,d\mu:\ 0\le s\le f,\ s\text{ đơn giản}\bigr\}$.
+  \item Hàm bất kỳ: $\int f\,d\mu=\int f^+d\mu-\int f^-d\mu$ khi ít nhất một vế hữu hạn; $f$ \textbf{khả tích} nếu $\int|f|\,d\mu<\infty$.
+\end{enumerate}
+Tính chất: tuyến tính, đơn điệu, $\bigl|\int f\bigr|\le\int|f|$, bất đẳng thức Chebyshev $\mu(\{|f|\ge t\})\le\frac1t\int|f|\,d\mu$.
+
+\subsection{Tích phân trên một tập đo được}
+$\int_Af\,d\mu=\int f\1_A\,d\mu$. Cộng tính theo tập: nếu $A=\bigsqcup A_n$ đếm được rời nhau và $f\ge0$ (hoặc khả tích) thì $\int_Af=\sum_n\int_{A_n}f$.
+
+\subsection{Tính chất hầu khắp nơi}
+\begin{itemize}[nosep]
+  \item $f=g$ h.k.n. thì $\int f=\int g$.
+  \item $f\ge0$ và $\int f\,d\mu=0$ thì $f=0$ h.k.n.
+  \item $f$ khả tích thì $|f|<\infty$ h.k.n.
+  \item Nếu $\int_Af\,d\mu=0$ với mọi $A\in\cA$ thì $f=0$ h.k.n.
+\end{itemize}
+
+\subsection{Mối liên hệ giữa tích phân Riemann và tích phân Lebésgue}
+\begin{dl}
+Hàm bị chặn $f$ trên $[a,b]$ khả tích Riemann khi và chỉ khi $f$ liên tục h.k.n. (đối với độ đo Lebesgue). Khi đó $f$ khả tích Lebesgue và hai tích phân bằng nhau.
+\end{dl}
+Hàm khả tích Lebesgue nhưng không khả tích Riemann: $\1_{\mathbb Q\cap[0,1]}$ (mục 3.1).
+
+\subsection{Chuyển qua giới hạn dưới dấu tích phân Lebésgue}
+\begin{dl}[title=Hội tụ đơn điệu (Beppo Levi)]
+$0\le f_1\le f_2\le\cdots$ đo được, $f_n\uparrow f$ thì $\int f_n\,d\mu\uparrow\int f\,d\mu$.
+\end{dl}
+\begin{dl}[title=Bổ đề Fatou]
+$f_n\ge0$ đo được thì $\int\liminf f_n\,d\mu\le\liminf\int f_n\,d\mu$.
+\end{dl}
+\begin{dl}[title=Hội tụ bị chặn (Lebesgue)]
+Nếu $f_n\to f$ h.k.n. và $|f_n|\le g$ với $g$ khả tích thì $f$ khả tích và $\int|f_n-f|\,d\mu\to0$, nên $\int f_n\to\int f$.
+\end{dl}
+Hệ quả: nếu $\sum_n\int|f_n|\,d\mu<\infty$ thì $\int\sum_nf_n=\sum_n\int f_n$.
+\begin{vd}
+\textbf{Thiếu hàm trội thì kết luận sai.} Trên $[0,1]$, $f_n=n\1_{(0,1/n)}$. Với $x>0$ ta có $f_n(x)=0$ khi $n\ge1/x$, nên $f_n\to0$ từng điểm; $\int f_n\,d\lambda=n\cdot\tfrac1n=1$ nên $\int f_n\not\to\int0=0$.
+
+Không có hàm trội khả tích: nếu $g\ge f_n$ với mọi $n$ thì trên $(\tfrac1{n+1},\tfrac1n)$ có $g\ge f_n=n$, nên $\int g\ge\sum_n n\bigl(\tfrac1n-\tfrac1{n+1}\bigr)=\sum_n\tfrac1{n+1}=\infty$.
+\end{vd}
+
+\subsection{Độ đo tích và Định lý Fubini}
+Cho $(X,\cA,\mu)$, $(Y,\cB,\nu)$ với $\mu,\nu$ $\sigma$-hữu hạn. Tồn tại duy nhất độ đo $\mu\otimes\nu$ trên $\cA\otimes\cB$ với $(\mu\otimes\nu)(A\times B)=\mu(A)\nu(B)$.
+\begin{dl}[title=Tonelli và Fubini]
+(Tonelli) Với $f\ge0$ đo được trên $\cA\otimes\cB$: $\int_{X\times Y}f\,d(\mu\otimes\nu)=\int_X\Bigl(\int_Yf\,d\nu\Bigr)d\mu=\int_Y\Bigl(\int_Xf\,d\mu\Bigr)d\nu$.
+
+(Fubini) Nếu $f\in L_1(\mu\otimes\nu)$ thì các lát cắt khả tích h.k.n., các tích phân lặp được xác định h.k.n. và bằng tích phân kép.
+\end{dl}
+\begin{vd}
+\textbf{Cần $\sigma$-hữu hạn.} $X=Y=[0,1]$, $\mu=\lambda$, $\nu$ là độ đo đếm ($\nu$ không $\sigma$-hữu hạn), $D=\{(x,x)\}$ là tập đóng nên đo được. Khi đó $\int_X\bigl(\int_Y\1_D\,d\nu\bigr)d\lambda=\int_X1\,d\lambda=1$ (vì $\nu(\{y:\ y=x\})=1$), nhưng $\int_Y\bigl(\int_X\1_D\,d\lambda\bigr)d\nu=\int_Y0\,d\nu=0$ (vì $\lambda(\{x:\ x=y\})=0$).
+\end{vd}
+
+\subsection{Tích phân coi như một hàm của tập hợp}
+Với $f\ge0$ đo được, $\nu(A)=\int_Af\,d\mu$ là một độ đo trên $\cA$, và $\int g\,d\nu=\int gf\,d\mu$. Nếu $f$ khả tích thì $\nu$ \textbf{liên tục tuyệt đối} theo nghĩa: với mọi $\varepsilon>0$ tồn tại $\delta>0$ sao cho $\mu(A)<\delta\Rightarrow\int_A|f|\,d\mu<\varepsilon$.
+
+\subsection{Định lý Radon--Nikodym}
+Độ đo $\nu$ gọi là \textbf{liên tục tuyệt đối} đối với $\mu$ ($\nu\ll\mu$) nếu $\mu(A)=0\Rightarrow\nu(A)=0$.
+\begin{dl}[title=Radon--Nikodym]
+Nếu $\mu,\nu$ là các độ đo $\sigma$-hữu hạn và $\nu\ll\mu$ thì tồn tại hàm đo được $f\ge0$ sao cho $\nu(A)=\int_Af\,d\mu$ với mọi $A\in\cA$; $f$ duy nhất h.k.n., ký hiệu $f=\dfrac{d\nu}{d\mu}$.
+\end{dl}
+Tổng quát hơn (phân tích Lebesgue): $\nu=\nu_a+\nu_s$ với $\nu_a\ll\mu$ và $\nu_s\perp\mu$.
+
+\subsection{Đạo hàm và tích phân trên $\R$}
+\subsubsection*{3.10.1 Đạo hàm theo kiểu Dini}
+Bốn đạo hàm Dini của $f$ tại $x$: $D^+f$, $D_+f$ (giới hạn trên, dưới của $\frac{f(x+h)-f(x)}{h}$, $h\downarrow0$) và $D^-f$, $D_-f$ (với $h\uparrow0$). $f$ khả vi tại $x$ khi và chỉ khi bốn số này bằng nhau và hữu hạn. Công cụ chính: bổ đề phủ Vitali.
+
+\subsubsection*{3.10.2 Nguyên hàm của hàm khả tích}
+Nếu $f\in L_1[a,b]$ và $F(x)=\int_a^xf\,d\lambda$ thì $F$ liên tục và $F'(x)=f(x)$ h.k.n.
+
+\subsubsection*{3.10.3 Đạo hàm của hàm có biến phân giới nội}
+Hàm có biến phân giới nội là hiệu của hai hàm tăng. Hàm đơn điệu khả vi h.k.n., đạo hàm khả tích và $\int_a^bf'\,d\lambda\le f(b)-f(a)$ nếu $f$ tăng.
+
+\subsubsection*{3.10.4 Các hàm liên tục tuyệt đối}
+$F$ liên tục tuyệt đối trên $[a,b]$ nếu với mọi $\varepsilon>0$ tồn tại $\delta>0$ sao cho với mọi họ hữu hạn các khoảng rời nhau $(a_i,b_i)$ có $\sum(b_i-a_i)<\delta$ thì $\sum|F(b_i)-F(a_i)|<\varepsilon$.
+\begin{dl}[title=Định lý cơ bản của giải tích Lebesgue]
+$F$ liên tục tuyệt đối trên $[a,b]$ khi và chỉ khi $F(x)=F(a)+\int_a^xf\,d\lambda$ với một $f\in L_1[a,b]$; khi đó $f=F'$ h.k.n.
+\end{dl}
+Hàm Cantor liên tục, tăng, $F'=0$ h.k.n. nhưng $F(0)=0\ne1=F(1)$, nên không liên tục tuyệt đối.
+
+\subsection{Độ đo Hausdorff}
+\subsubsection*{3.11.1 Định nghĩa}
+Với $s\ge0$, $\delta>0$ và $E\subset\R^d$:
+\[
+  \mathcal H^s_\delta(E)=\inf\Bigl\{\sum_i(\operatorname{diam}U_i)^s:\ E\subset\bigcup_iU_i,\ \operatorname{diam}U_i<\delta\Bigr\},\qquad
+  \mathcal H^s(E)=\lim_{\delta\downarrow0}\mathcal H^s_\delta(E)=\sup_{\delta>0}\mathcal H^s_\delta(E).
+\]
+$\mathcal H^s$ là độ đo ngoài, mọi tập Borel là $\mathcal H^s$-đo được. \textbf{Chiều Hausdorff}: $\dim_HE=\inf\{s:\ \mathcal H^s(E)=0\}$.
+
+\subsubsection*{3.11.2 Hằng số chuẩn hóa}
+Dùng $\alpha(s)\bigl(\tfrac{\operatorname{diam}U_i}2\bigr)^s$ thay cho $(\operatorname{diam}U_i)^s$, với $\alpha(s)=\dfrac{\pi^{s/2}}{\Gamma(s/2+1)}$ (thể tích hình cầu đơn vị khi $s$ nguyên). Khi đó $\mathcal H^d$ trùng với độ đo Lebesgue $\lambda$ trên $\R^d$.
+
+\subsection{Thế biến}
+\subsubsection*{3.12.1 Độ đo ảnh và phép thế biến tổng quát}
+Cho $T:(X,\cA)\to(Y,\cB)$ đo được, độ đo ảnh $T_*\mu(B)=\mu(T^{-1}(B))$. Với $g$ đo được, $g\ge0$ (hoặc $g\circ T$ khả tích): $\int_Yg\,d(T_*\mu)=\int_Xg\circ T\,d\mu$.
+
+\subsubsection*{3.12.2 Thế biến trong tích phân theo độ đo Lebésgue trên đường thẳng thực}
+Nếu $\varphi:[a,b]\to\R$ tăng và liên tục tuyệt đối, $f$ khả tích trên $[\varphi(a),\varphi(b)]$ thì
+\[
+  \int_{\varphi(a)}^{\varphi(b)}f(y)\,dy=\int_a^bf(\varphi(x))\varphi'(x)\,dx.
+\]
+
+\subsubsection*{3.12.3 Thế biến trong tích phân theo độ đo Lebésgue trên không gian Euclid $\R^d$}
+Nếu $T:U\to V$ là vi phôi $C^1$ giữa các tập mở của $\R^d$ thì
+\[
+  \int_Vf\,d\lambda=\int_Uf\circ T\,|\det DT|\,d\lambda.
+\]
+
+\subsubsection*{3.12.4 Thế biến trong tích phân theo độ đo Hausdorff trên không gian Euclid}
+Nếu $T$ là ánh xạ Lipschitz với hằng số $L$ thì $\mathcal H^s(T(E))\le L^s\mathcal H^s(E)$; phép đồng dạng tỷ số $r$ nhân $\mathcal H^s$ với $r^s$. Với $T:\R^d\to\R^m$ Lipschitz và đơn ánh ($d\le m$) có công thức diện tích $\mathcal H^d(T(E))=\int_EJ_T\,d\lambda$, $J_T=\sqrt{\det(DT^{\top}DT)}$.
 
 \subsection*{Bài tập Chương 3}
+Bổ sung sau khi có giáo trình.
+
+%==========================================================
+\section*{Chương 4. Không gian $\cL_p(X,\cA,\mu)$}
+\addcontentsline{toc}{section}{Chương 4. Không gian $\cL_p(X,\cA,\mu)$}
+\renewcommand{\thesubsection}{4.\arabic{subsection}}
+\setcounter{subsection}{0}
+
+\subsection{Không gian $\cL_p(X,\cA,\mu)$ với $p\ge1$}
+$\cL_p=\bigl\{f\text{ đo được}:\ \int|f|^p\,d\mu<\infty\bigr\}$, $\ \lVert f\rVert_p=\bigl(\int|f|^p\,d\mu\bigr)^{1/p}$.
+\begin{dl}[title=Hölder và Minkowski]
+Với $p,q>1$, $\frac1p+\frac1q=1$: $\ \lVert fg\rVert_1\le\lVert f\rVert_p\lVert g\rVert_q$. Với $p\ge1$: $\ \lVert f+g\rVert_p\le\lVert f\rVert_p+\lVert g\rVert_p$.
+\end{dl}
+\begin{itemize}[nosep]
+  \item $\lVert\cdot\rVert_p$ là nửa chuẩn; đồng nhất các hàm bằng nhau h.k.n. thì được không gian định chuẩn $L_p$.
+  \item \textbf{Riesz--Fischer}: $L_p$ đầy đủ (không gian Banach). Hội tụ theo $\lVert\cdot\rVert_p$ kéo theo có dãy con hội tụ h.k.n.
+  \item Hàm đơn giản trù mật trong $L_p$.
+\end{itemize}
+
+\subsection{Không gian $\cL_p$ với $0<p<1$}
+Do $(a+b)^p\le a^p+b^p$ với $a,b\ge0$, ta có $\int|f+g|^p\le\int|f|^p+\int|g|^p$, nên $d_p(f,g)=\int|f-g|^p\,d\mu$ là metric trên $L_p$ và $(L_p,d_p)$ đầy đủ. Khi đó $\lVert\cdot\rVert_p$ không còn là chuẩn (bất đẳng thức Minkowski đổi chiều).
+
+\subsection{Khả tích đều}
+\begin{dn}
+Cho $\mu(X)<\infty$. Họ $\mathcal F\subset L_1$ gọi là \textbf{khả tích đều} nếu $\displaystyle\lim_{c\to\infty}\ \sup_{f\in\mathcal F}\int_{\{|f|>c\}}|f|\,d\mu=0$.
+\end{dn}
+\begin{dl}[title=Vitali]
+Cho $\mu(X)<\infty$ và $f_n\to f$ theo độ đo (hoặc h.k.n.). Khi đó $\lVert f_n-f\rVert_1\to0$ khi và chỉ khi $(f_n)$ khả tích đều.
+\end{dl}
+Tiêu chuẩn de la Vallée-Poussin: nếu $\sup_n\int\Phi(|f_n|)\,d\mu<\infty$ với $\Phi(t)/t\to\infty$ thì $(f_n)$ khả tích đều.
+
+\subsection{Các không gian đối ngẫu của $\cL_p$}
+Với $g\in L_q$ ($\frac1p+\frac1q=1$), $\Lambda_g(f)=\int fg\,d\mu$ là phiếm hàm tuyến tính liên tục trên $L_p$, $\lVert\Lambda_g\rVert=\lVert g\rVert_q$.
+\begin{itemize}[nosep]
+  \item $1<p<\infty$: $(L_p)^*\cong L_q$.
+  \item $p=1$, $\mu$ $\sigma$-hữu hạn: $(L_1)^*\cong L_\infty$.
+  \item $0<p<1$, độ đo Lebesgue trên $[0,1]$: $(L_p)^*=\{0\}$.
+\end{itemize}
+Chứng minh các khẳng định đầu dựa vào định lý Radon--Nikodym (mục 3.9).
+
+\subsection*{Bài tập Chương 4}
 Bổ sung sau khi có giáo trình.
 
 \end{document}
