@@ -1,0 +1,265 @@
+% !TEX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!50!black]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\newtcolorbox{dn}[1][]{colback=blue!4,colframe=blue!50!black,fonttitle=\bfseries,title=Định nghĩa,#1}
+\newtcolorbox{dl}[1][]{colback=red!4,colframe=red!60!black,fonttitle=\bfseries,title=Định lý,#1}
+\newtcolorbox{vd}[1][]{colback=green!4,colframe=green!40!black,fonttitle=\bfseries,title=Ví dụ,#1}
+\newtcolorbox{ghichu}[1][]{colback=gray!8,colframe=gray!60,fonttitle=\bfseries,title=Dùng để làm gì,#1}
+
+\newcommand{\1}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cM}{\mathcal M}
+
+\title{\textbf{LÝ THUYẾT ĐỘ ĐO VÀ TÍCH PHÂN}\\[4pt]\large Dàn ý theo mục lục giáo trình (bản nháp)}
+\author{ZetaFlyer}
+\date{16/12/2026}
+
+\begin{document}
+\maketitle
+
+\begin{tcolorbox}[colback=yellow!10,colframe=yellow!50!black,title=Về bản nháp này]
+Dàn ý soạn theo mục lục trong ảnh chụp giáo trình, khi chưa có nội dung sách. Phát biểu các định nghĩa và định lý là theo cách trình bày thông dụng của lý thuyết độ đo; ký hiệu, điều kiện và thứ tự sẽ được hiệu chỉnh theo giáo trình của giáo sư. Tên các mục của Chương 2 và Chương 3 đọc từ chữ mờ xuyên trang trong ảnh nên cần đối chiếu lại.
+\end{tcolorbox}
+
+\tableofcontents
+
+%==========================================================
+\section*{Chương 1. Vành, đại số và độ đo}
+\addcontentsline{toc}{section}{Chương 1. Vành, đại số và độ đo}
+
+\subsection*{1.1 Tập hợp và họ các tập hợp \quad (đã soạn ở buổi 1)}
+\begin{itemize}[nosep]
+  \item 1.1.1 Giới hạn các tập hợp: $\limsup A_n=\bigcap_N\bigcup_{n>N}A_n$, $\liminf A_n=\bigcup_N\bigcap_{n>N}A_n$.
+  \item 1.1.2 Dàn: họ đóng với $\cup$ và $\cap$ hữu hạn.
+\end{itemize}
+
+\subsection*{1.2 Vành, nửa vành và đại số \quad (đã soạn ở buổi 1)}
+\begin{itemize}[nosep]
+  \item 1.2.1 Vành: $\emptyset\in\cR$, đóng với $\cup$ và $\setminus$ hữu hạn.
+  \item 1.2.2 Nửa vành: đóng với $\cap$, và hiệu $A\setminus B$ là hợp hữu hạn các phần tử rời nhau.
+  \item 1.2.3 Đại số: vành chứa $X$.
+  \item 1.2.4 $\sigma$-vành và $\sigma$-đại số: đóng với hợp đếm được; $\sigma(\mathcal D)$ là $\sigma$-đại số nhỏ nhất chứa $\mathcal D$.
+\end{itemize}
+
+%----------------------------------------------------------
+\subsection{Lớp đơn điệu}
+
+\begin{dn}
+Họ $\cM$ các tập con của $X$ gọi là \textbf{lớp đơn điệu} nếu
+\begin{itemize}[nosep]
+  \item $A_1\subset A_2\subset\cdots$, $A_n\in\cM$ $\Rightarrow$ $\bigcup_n A_n\in\cM$;
+  \item $A_1\supset A_2\supset\cdots$, $A_n\in\cM$ $\Rightarrow$ $\bigcap_n A_n\in\cM$.
+\end{itemize}
+\end{dn}
+
+\begin{dl}[title=Định lý lớp đơn điệu]
+Nếu $\cR$ là một vành thì lớp đơn điệu nhỏ nhất chứa $\cR$ trùng với $\sigma$-vành nhỏ nhất chứa $\cR$.
+\end{dl}
+
+\begin{ghichu}
+Để chứng minh một tính chất đúng với mọi tập của $\sigma(\cR)$: kiểm tra nó đúng trên $\cR$, rồi kiểm tra họ các tập có tính chất đó là lớp đơn điệu. Dùng nhiều nhất trong chứng minh tính duy nhất của độ đo (mục 1.6.4).
+\end{ghichu}
+
+%----------------------------------------------------------
+\subsection{$\sigma$-vành tích, $\sigma$-đại số tích}
+
+\begin{dn}
+Cho $(X,\cA)$ và $(Y,\cB)$. \textbf{Hình chữ nhật đo được} là tập $A\times B$ với $A\in\cA$, $B\in\cB$. Các hình chữ nhật đo được lập thành một nửa vành. $\sigma$-đại số tích là
+\[
+  \cA\otimes\cB=\sigma\bigl(\{A\times B:\ A\in\cA,\ B\in\cB\}\bigr).
+\]
+\end{dn}
+
+Ý chính cần có trong mục này:
+\begin{itemize}[nosep]
+  \item Lát cắt của tập thuộc $\cA\otimes\cB$ là tập đo được: nếu $E\in\cA\otimes\cB$ thì $E_x=\{y:(x,y)\in E\}\in\cB$.
+  \item $\cB(\R^d)=\cB(\R)\otimes\cdots\otimes\cB(\R)$ ($d$ lần).
+\end{itemize}
+
+%----------------------------------------------------------
+\subsection{Độ đo}
+
+\begin{dn}
+Cho $\cR$ là vành (hoặc $\sigma$-đại số) các tập con của $X$. Hàm $\mu:\cR\to[0,+\infty]$ gọi là \textbf{độ đo} nếu
+\begin{enumerate}[nosep]
+  \item $\mu(\emptyset)=0$;
+  \item (cộng tính đếm được) $B_1,B_2,\ldots\in\cR$ đôi một rời nhau và $\bigcup B_n\in\cR$ thì $\mu\bigl(\bigcup B_n\bigr)=\sum\mu(B_n)$.
+\end{enumerate}
+Bộ ba $(X,\cA,\mu)$ gọi là \textbf{không gian độ đo}.
+\end{dn}
+
+\begin{dl}[title=Các tính chất cơ bản]
+Với $A,B,A_n\in\cA$:
+\begin{enumerate}[nosep]
+  \item Cộng tính hữu hạn; đơn điệu: $A\subset B\Rightarrow\mu(A)\le\mu(B)$.
+  \item $A\subset B$, $\mu(A)<\infty$ thì $\mu(B\setminus A)=\mu(B)-\mu(A)$.
+  \item Dưới cộng tính đếm được: $\mu\bigl(\bigcup A_n\bigr)\le\sum\mu(A_n)$.
+  \item Liên tục từ dưới: $A_n\uparrow A\Rightarrow\mu(A_n)\to\mu(A)$.
+  \item Liên tục từ trên: $A_n\downarrow A$ và $\mu(A_1)<\infty\Rightarrow\mu(A_n)\to\mu(A)$.
+\end{enumerate}
+\end{dl}
+
+Các khái niệm đi kèm: độ đo \textbf{hữu hạn}, \textbf{$\sigma$-hữu hạn} ($X=\bigcup X_n$, $\mu(X_n)<\infty$), tập có độ đo không, tính chất đúng \textbf{hầu khắp nơi}, độ đo \textbf{đầy đủ} (mọi tập con của tập độ đo không đều đo được).
+
+\begin{vd}
+\textbf{(a) Độ đo Dirac.} Cố định $p\in X$, đặt $\delta_p(A)=1$ nếu $p\in A$, $\delta_p(A)=0$ nếu $p\notin A$ (trên $\cA=2^X$).
+
+\emph{Kiểm tra.} $\delta_p(\emptyset)=0$ vì $p\notin\emptyset$. Cho $B_1,B_2,\ldots$ đôi một rời nhau. Nếu $p\in\bigcup B_n$ thì $p$ thuộc đúng một $B_k$ (vì các tập rời nhau), nên vế trái bằng $1$ và vế phải $\sum\delta_p(B_n)=1$. Nếu $p\notin\bigcup B_n$ thì cả hai vế bằng $0$. Vậy $\delta_p$ là độ đo.
+
+\textbf{(b) Liên tục từ trên cần $\mu(A_1)<\infty$.} Trên $\N$ với độ đo đếm, lấy $A_n=\{n,n+1,\ldots\}$. Khi đó $A_n\downarrow\emptyset$, $\mu(A_n)=\infty$ với mọi $n$, nhưng $\mu(\emptyset)=0$. Vậy $\mu(A_n)\not\to\mu(\emptyset)$ vì $\mu(A_1)=\infty$.
+\end{vd}
+
+%----------------------------------------------------------
+\subsection{Mở rộng độ đo}
+
+Mục tiêu: từ một độ đo $\mu_0$ cho trước trên vành (hoặc nửa vành) $\cR$, dựng độ đo trên $\sigma(\cR)$. Ví dụ điển hình: biết độ dài của khoảng, dựng độ đo Lebesgue.
+
+\subsubsection*{1.6.1 Độ đo ngoài}
+\begin{dn}
+$\mu^*:2^X\to[0,+\infty]$ là \textbf{độ đo ngoài} nếu $\mu^*(\emptyset)=0$, đơn điệu, và dưới cộng tính đếm được.
+
+Tập $A$ gọi là \textbf{$\mu^*$-đo được} (theo Carathéodory) nếu với mọi $E\subset X$:
+\[
+  \mu^*(E)=\mu^*(E\cap A)+\mu^*(E\cap A^c).
+\]
+\end{dn}
+
+\begin{dl}[title=Định lý Carathéodory]
+Họ $\cA^*$ các tập $\mu^*$-đo được là một $\sigma$-đại số, và $\mu^*$ thu hẹp trên $\cA^*$ là một độ đo đầy đủ.
+\end{dl}
+
+\subsubsection*{1.6.2 Xây dựng độ đo ngoài}
+Từ $\mu_0$ trên $\cR$ định nghĩa
+\[
+  \mu^*(E)=\inf\Bigl\{\sum_n\mu_0(A_n):\ A_n\in\cR,\ E\subset\bigcup_n A_n\Bigr\}.
+\]
+Cần chứng minh: $\mu^*$ là độ đo ngoài, và $\mu^*|_{\cR}=\mu_0$.
+
+\subsubsection*{1.6.3 Mở rộng độ đo}
+\begin{dl}[title=Định lý mở rộng]
+Mọi độ đo $\mu_0$ trên vành $\cR$ đều mở rộng được thành một độ đo trên $\sigma(\cR)$ (thực chất trên $\cA^*\supset\sigma(\cR)$).
+\end{dl}
+
+\subsubsection*{1.6.4 Tính đủ của độ đo thác triển}
+\begin{itemize}[nosep]
+  \item Độ đo thác triển trên $\cA^*$ là \textbf{đầy đủ}.
+  \item \textbf{Tính duy nhất}: nếu $\mu_0$ là $\sigma$-hữu hạn thì độ đo mở rộng lên $\sigma(\cR)$ là duy nhất (chứng minh bằng định lý lớp đơn điệu, mục 1.3).
+\end{itemize}
+
+%----------------------------------------------------------
+\subsection{Độ đo trên không gian Borel}
+
+\begin{dn}
+Cho không gian metric $(X,d)$. \textbf{$\sigma$-đại số Borel} $\cB(X)$ là $\sigma$-đại số nhỏ nhất chứa mọi tập mở. \textbf{Độ đo Borel} là độ đo xác định trên $\cB(X)$.
+\end{dn}
+
+Ý chính cần có: tính \textbf{chính quy} của độ đo Borel hữu hạn trên không gian metric, tức với mọi $B\in\cB(X)$ và $\varepsilon>0$ tồn tại tập đóng $F\subset B\subset G$ tập mở sao cho $\mu(G\setminus F)<\varepsilon$.
+
+%----------------------------------------------------------
+\subsection{Độ đo Lebesgue--Stieltjes trên $\R$}
+
+\begin{dn}
+Cho $F:\R\to\R$ không giảm và liên tục phải. Trên nửa vành các khoảng $(a,b]$ đặt
+\[
+  \mu_F\bigl((a,b]\bigr)=F(b)-F(a).
+\]
+Mở rộng theo mục 1.6 được độ đo $\mu_F$ trên $\cB(\R)$, gọi là \textbf{độ đo Lebesgue--Stieltjes} sinh bởi $F$.
+\end{dn}
+
+\begin{vd}
+\textbf{Với $F(x)=x$} ta được $\mu_F((a,b])=b-a$: đó là \textbf{độ đo Lebesgue} $\lambda$ trên $\R$.
+
+\textbf{Với $F(x)=\1_{[0,\infty)}(x)$} (không giảm, liên tục phải): $\mu_F((a,b])=F(b)-F(a)$ bằng $1$ nếu $a<0\le b$ và bằng $0$ trong các trường hợp còn lại, tức là $\mu_F((a,b])=1$ khi và chỉ khi $0\in(a,b]$. Đó chính là độ đo Dirac $\delta_0$.
+\end{vd}
+
+Ý chính cần có: tương ứng giữa các độ đo Borel hữu hạn trên mọi khoảng bị chặn và các hàm $F$ như trên (sai khác một hằng số).
+
+%----------------------------------------------------------
+\subsection{Độ đo Lebesgue--Stieltjes trên $\R^d$}
+
+\subsubsection*{1.9.1 Xây dựng độ đo Lebesgue--Stieltjes trên $\R^d$}
+Làm tương tự mục 1.8, thay khoảng bởi hình hộp $(a_1,b_1]\times\cdots\times(a_d,b_d]$ (nửa vành). Độ đo Lebesgue: $\lambda\bigl(\prod(a_i,b_i]\bigr)=\prod(b_i-a_i)$.
+
+\subsubsection*{1.9.2 Tính chất của độ đo Lebesgue trên $\R^d$}
+\begin{itemize}[nosep]
+  \item Bất biến qua phép tịnh tiến: $\lambda(A+x)=\lambda(A)$.
+  \item Chính quy (xấp xỉ bằng tập mở, tập đóng, tập compact).
+  \item Với ánh xạ tuyến tính $T$: $\lambda(T(A))=|\det T|\,\lambda(A)$.
+\end{itemize}
+
+\subsubsection*{1.9.3 Sự tồn tại của tập không phải là tập Borel}
+Hai ý chính: tồn tại tập không đo được theo Lebesgue (tập Vitali, dùng tiên đề chọn); và lực lượng của $\cB(\R)$ là continuum, trong khi lực lượng của họ các tập đo được Lebesgue là $2^{\mathfrak c}$, nên có tập đo được Lebesgue nhưng không là tập Borel.
+
+%----------------------------------------------------------
+\subsection{Độ đo dấu \quad (chữ mờ trong ảnh, cần xác nhận tên mục)}
+
+Nếu đúng là độ đo dấu (độ đo có dấu), nội dung thường gồm:
+\begin{itemize}[nosep]
+  \item Định nghĩa: $\nu:\cA\to(-\infty,+\infty]$ (hoặc $[-\infty,+\infty)$), $\nu(\emptyset)=0$, cộng tính đếm được.
+  \item Định lý phân tích Hahn: $X=P\cup N$ rời nhau, $\nu\ge0$ trên mọi tập con đo được của $P$, $\nu\le0$ trên mọi tập con đo được của $N$.
+  \item Phân tích Jordan: $\nu=\nu^+-\nu^-$.
+\end{itemize}
+
+\subsection*{Bài tập Chương 1}
+Bổ sung sau khi có giáo trình.
+
+%==========================================================
+\section*{Chương 2. Hàm đo được}
+\addcontentsline{toc}{section}{Chương 2. Hàm đo được}
+
+\begin{description}[leftmargin=1.2cm,style=nextline]
+  \item[2.1 Ánh xạ đo được] $f:(X,\cA)\to(Y,\cB)$ đo được nếu $f^{-1}(B)\in\cA$ với mọi $B\in\cB$. Chỉ cần kiểm tra trên họ sinh của $\cB$.
+  \item[2.2 Hàm đo được] $f:X\to\overline\R$ đo được nếu $\{f>a\}\in\cA$ với mọi $a\in\R$ (các dạng $\ge,<,\le$ tương đương).
+  \item[2.3 Các phép toán trên hàm đo được] Tổng, tích, $\max$, $\min$, $|f|$, $\sup$, $\inf$, $\limsup$, $\liminf$ của dãy hàm đo được vẫn đo được.
+  \item[2.4 Cấu trúc hàm đo được] Hàm đơn giản $\sum c_i\1_{A_i}$; mọi hàm đo được không âm là giới hạn tăng của dãy hàm đơn giản không âm.
+  \item[2.5 Hội tụ điểm]
+    \begin{itemize}[nosep]
+      \item 2.5.1 Tính chất hầu khắp nơi.
+      \item 2.5.2 Hội tụ hầu khắp nơi.
+      \item 2.5.3 Hội tụ đều hầu khắp nơi (liên quan định lý Egorov).
+    \end{itemize}
+  \item[2.6 Hội tụ theo độ đo] $f_n\to f$ theo độ đo nếu $\mu(\{|f_n-f|\ge\varepsilon\})\to0$ với mọi $\varepsilon>0$.
+  \item[2.7 Hội tụ hầu khắp nơi và hội tụ theo độ đo trên tập hữu hạn độ đo] Quan hệ giữa hai loại hội tụ: trên tập có độ đo hữu hạn, hội tụ hầu khắp nơi kéo theo hội tụ theo độ đo; hội tụ theo độ đo thì có dãy con hội tụ hầu khắp nơi (Riesz).
+\end{description}
+
+\subsection*{Bài tập Chương 2}
+Bổ sung sau khi có giáo trình.
+
+%==========================================================
+\section*{Chương 3. Tích phân}
+\addcontentsline{toc}{section}{Chương 3. Tích phân}
+
+\begin{description}[leftmargin=1.2cm,style=nextline]
+  \item[3.1 Mở đầu] Lý do cần tích phân Lebesgue: chia theo miền giá trị của hàm thay vì miền xác định.
+  \item[3.2 Tích phân Lebesgue] Dựng theo ba bước: hàm đơn giản $\int\sum c_i\1_{A_i}\,d\mu=\sum c_i\mu(A_i)$; hàm đo được không âm (sup trên các hàm đơn giản nhỏ hơn); hàm bất kỳ $f=f^+-f^-$.
+  \item[3.3 Tích phân trên một tập đo được] $\int_A f\,d\mu=\int f\1_A\,d\mu$.
+  \item[3.4 Tính chất hầu khắp nơi] Hai hàm bằng nhau hầu khắp nơi có cùng tích phân; $f\ge0$ và $\int f=0$ thì $f=0$ hầu khắp nơi.
+  \item[3.5 Mối liên hệ giữa tích phân Riemann và tích phân Lebesgue] Hàm khả tích Riemann thì khả tích Lebesgue, hai tích phân bằng nhau.
+  \item[3.6 Chuyển qua giới hạn dưới dấu tích phân Lebesgue] Ba định lý trung tâm: hội tụ đơn điệu, bổ đề Fatou, hội tụ bị chặn.
+  \item[3.7 Độ đo tích và định lý Fubini] Dựng $\mu\otimes\nu$ trên $\cA\otimes\cB$; Tonelli (hàm không âm) và Fubini (hàm khả tích) cho phép đổi thứ tự lấy tích phân.
+  \item[3.8 Tích phân coi như một hàm của tập hợp] $A\mapsto\int_A f\,d\mu$ là một độ đo; tính liên tục tuyệt đối.
+  \item[3.9 Định lý Radon--Nikodym] Nếu $\nu\ll\mu$ (và $\sigma$-hữu hạn) thì có $f\ge0$ với $\nu(A)=\int_A f\,d\mu$.
+  \item[3.10 Đạo hàm và tích phân trên $\R$]
+    \begin{itemize}[nosep]
+      \item 3.10.1 Đạo hàm theo kiểu Dini.
+    \end{itemize}
+\end{description}
+
+\subsection*{Bài tập Chương 3}
+Bổ sung sau khi có giáo trình.
+
+\end{document}
