@@ -28,15 +28,15 @@
 \newcommand{\cL}{\mathcal L}
 \newcommand{\bt}[1]{\par\medskip\noindent\textbf{Bài tập #1.}~}
 
-\title{\textbf{LÝ THUYẾT ĐỘ ĐO VÀ TÍCH PHÂN}\\[4pt]\large Dàn ý theo mục lục giáo trình (bản nháp)}
+\title{\textbf{LÝ THUYẾT ĐỘ ĐO VÀ TÍCH PHÂN}\\[4pt]\large Dàn ý theo mục lục giáo trình}
 \author{ZetaFlyer}
-\date{16/12/2026}
+\date{23/12/2026}
 
 \begin{document}
 \maketitle
 
 \begin{tcolorbox}[colback=yellow!10,colframe=yellow!50!black,title=Về bản nháp này]
-Dàn ý theo cấu trúc mục lục giáo trình (4 chương). Nội dung các định nghĩa, định lý, ví dụ và bài tập được viết theo toán học chuẩn, không sao chép nguyên văn sách. Phần Bài tập của Chương 2, 3, 4 chưa soạn.
+Dàn ý theo cấu trúc mục lục giáo trình (4 chương). Nội dung các định nghĩa, định lý, ví dụ và bài tập được viết theo toán học chuẩn, không sao chép nguyên văn sách. Cả 4 chương đều có phần Bài tập (đề đã phát biểu lại chính xác, chưa có lời giải).
 \end{tcolorbox}
 
 \tableofcontents
@@ -48,7 +48,7 @@ Dàn ý theo cấu trúc mục lục giáo trình (4 chương). Nội dung các 
 \subsection*{1.1 Tập hợp và họ các tập hợp \quad (đã soạn ở buổi 1)}
 \begin{itemize}[nosep]
   \item 1.1.1 Giới hạn các tập hợp: $\limsup A_n=\bigcap_N\bigcup_{n>N}A_n$, $\liminf A_n=\bigcup_N\bigcap_{n>N}A_n$.
-  \item 1.1.2 Dàn: họ đóng với $\cup$ và $\cap$ hữu hạn.
+  \item 1.1.2 Dàn: tập sắp thứ tự bộ phận mà mọi cặp phần tử đều có cận trên nhỏ nhất ($\sup$) và cận dưới lớn nhất ($\inf$). Họ các tập con đóng với $\cup$, $\cap$ hữu hạn (thứ tự bao hàm) là một dàn, với $\sup\{A,B\}=A\cup B$ và $\inf\{A,B\}=A\cap B$.
 \end{itemize}
 
 \subsection*{1.2 Vành, nửa vành và đại số \quad (đã soạn ở buổi 1)}
@@ -398,6 +398,10 @@ $f_n\to f$ \textbf{gần đều} nếu với mọi $\varepsilon>0$ tồn tại $
 \begin{dl}[title=Định lý Egorov]
 Nếu $\mu(X)<\infty$, $f_n,f$ hữu hạn h.k.n. và $f_n\to f$ h.k.n. thì $f_n\to f$ gần đều. (Chiều ngược lại đúng không cần $\mu(X)<\infty$: hội tụ gần đều kéo theo hội tụ h.k.n.)
 \end{dl}
+\begin{dl}[title=Định lý Lusin]
+Cho $A\subset\R^d$ đo được Lebesgue với $\lambda(A)<\infty$ và $f:A\to\R$. Khi đó $f$ đo được khi và chỉ khi với mọi $\varepsilon>0$ tồn tại tập đóng $F\subset A$ sao cho $\lambda(A\setminus F)<\varepsilon$ và $f|_F$ liên tục.
+\end{dl}
+Nói cách khác, hàm đo được ``gần như liên tục'': liên tục sau khi bỏ đi một tập có độ đo nhỏ tùy ý.
 
 \subsection{Hội tụ theo độ đo}
 \begin{dn}
@@ -421,9 +425,49 @@ Xét các ánh xạ đo được $f_n,f:X\to Y$ với $(Y,d)$ là không gian me
   \item Nếu $f_n\to f$ theo độ đo thì có dãy con hội tụ h.k.n. (Riesz).
   \item Giới hạn theo độ đo là duy nhất sai khác một tập độ đo $0$.
 \end{itemize}
+\begin{dl}[title=Bổ đề Borel--Cantelli]
+Nếu $A_n\in\cA$ và $\sum_n\mu(A_n)<\infty$ thì $\mu(\limsup A_n)=0$.
+\end{dl}
+(Chứng minh: $\mu(\limsup A_n)\le\mu\bigl(\bigcup_{k\ge n}A_k\bigr)\le\sum_{k\ge n}\mu(A_k)\to0$.)
+
+\textbf{Metric của hội tụ theo độ đo.} Cho $\mu(X)<\infty$ và $(Y,\rho)$ là không gian metric khả ly. Trên tập các lớp tương đương (theo quan hệ bằng nhau h.k.n.) của các ánh xạ đo được $X\to Y$ đặt
+\[
+  e(f,g)=\inf\bigl\{\varepsilon>0:\ \mu(\{\rho(f,g)>\varepsilon\})\le\varepsilon\bigr\}.
+\]
+Khi đó $e$ là một metric (hữu hạn vì $e\le\mu(X)$), và $f_n\to f$ theo độ đo khi và chỉ khi $e(f_n,f)\to0$. Nếu $Y$ đầy đủ thì không gian này đầy đủ; chứng minh dùng dãy con $(f_{n_k})$ với $\mu(\{\rho(f_{n_k},f_{n_{k+1}})>2^{-k}\})\le2^{-k}$, bổ đề Borel--Cantelli để có hội tụ h.k.n., rồi suy ra hội tụ theo độ đo của cả dãy Cauchy.
 
 \subsection*{Bài tập Chương 2}
-Bổ sung sau khi có giáo trình.
+Trong các bài dưới đây $(X,\cA,\mu)$ là không gian với độ đo, các hàm nhận giá trị thực nếu không nói khác.
+
+\bt{2.1} Chứng minh mỗi hàm đơn điệu $f:\R\to\R$ là hàm Borel (đo được đối với $\cB(\R)$).
+
+\bt{2.2} Cho $f:X\to\R$ đo được. Chứng minh $\{f=a\}\in\cA$ với mọi $a\in\R$. Điều ngược lại có đúng không? (Chứng minh hoặc cho phản ví dụ.)
+
+\bt{2.3} Cho $\mu(X)<\infty$ và $f$ đo được, hữu hạn h.k.n. Chứng minh $\mu(\{|f|\ge n\})\to0$ khi $n\to\infty$. Nếu bỏ giả thiết $\mu(X)<\infty$ thì khẳng định còn đúng không?
+
+\bt{2.4} Cho $(X,\cA)$, $(Y,\cB)$, $T:X\to Y$ và $A_1,A_2,\ldots\in\cA$ phủ $X$. Đặt $\cA_n=\{A\in\cA:\ A\subset A_n\}$ ($\sigma$-đại số trên $A_n$) và $T_n=T|_{A_n}$. Chứng minh $T$ là $(\cA,\cB)$-đo được khi và chỉ khi mỗi $T_n$ là $(\cA_n,\cB)$-đo được.
+
+\bt{2.5} Cho tập $X$, không gian đo $(Y,\cB)$, ánh xạ $T:X\to Y$ và hàm $f:X\to\R$. Đặt $T^{-1}(\cB)=\{T^{-1}(B):\ B\in\cB\}$. Chứng minh $f$ là $\bigl(T^{-1}(\cB),\cB(\R)\bigr)$-đo được khi và chỉ khi tồn tại $\varphi:Y\to\R$ là $(\cB,\cB(\R))$-đo được sao cho $f=\varphi\circ T$.
+
+\bt{2.6} Cho $f,g:X\to\R$. Chứng minh $f(x)+g(x)<a$ khi và chỉ khi tồn tại $r,q\in\mathbb Q$ với $r+q<a$, $f(x)<r$, $g(x)<q$. Dùng điều này để chứng minh trực tiếp: nếu $f,g$ đo được thì $f+g$ đo được.
+
+\bt{2.7} Cho $\mathcal F$ là $\sigma$-đại số các tập con của $\R$. Chứng minh mọi hàm liên tục $\R\to\R$ là $\mathcal F$-đo được khi và chỉ khi $\cB(\R)\subset\mathcal F$. Suy ra $\cB(\R)$ là $\sigma$-đại số nhỏ nhất mà đối với nó mọi hàm liên tục đều đo được.
+
+\bt{2.8} Gọi $\mathcal K$ là lớp nhỏ nhất các hàm $\R\to\R$ chứa mọi hàm liên tục và đóng với phép chuyển qua giới hạn điểm của dãy (mỗi phần tử của $\mathcal K$ gọi là \emph{hàm Baire}). Chứng minh $\mathcal K$ chính là tập các hàm Borel.
+
+\bt{2.9} Hàm $f:\R\to\R$ gọi là \emph{nửa liên tục trên} tại $x$ nếu với mọi $\varepsilon>0$ tồn tại $\delta>0$ sao cho $|y-x|<\delta\Rightarrow f(y)<f(x)+\varepsilon$. Chứng minh nếu $f$ nửa liên tục trên tại mọi điểm thì $f$ đo được Borel.
+
+\bt{2.10} (Định lý Egorov dạng tổng quát.) Cho $A\in\cA$ với $\mu(A)<\infty$, các hàm đo được hữu hạn $f_n,f:A\to\R$ và $\limsup_nf_n\le f$ h.k.n. trên $A$. Chứng minh với mọi $\varepsilon>0$ tồn tại $B\in\cA$, $B\subset A$, $\mu(B)<\varepsilon$, sao cho với mọi $\delta>0$ tồn tại $n_0$ để $f_n(x)<f(x)+\delta$ với mọi $n>n_0$ và mọi $x\in A\setminus B$.
+
+\bt{2.11} Cho $\mu(X)<\infty$, và $\cA$ là $\sigma$-đại số sinh bởi một đại số $\cA_0$. Chứng minh với mọi hàm đo được hữu hạn $f$ và $\varepsilon>0$, tồn tại hàm đơn giản $f_\varepsilon=\sum_{k=1}^nc_k\1_{A_k}$ với $c_k\in\R$, $A_k\in\cA_0$, sao cho $\mu(\{|f-f_\varepsilon|\ge\varepsilon\})<\varepsilon$.
+
+\bt{2.12} Cho $f$ là $\cA$-đo được. Chứng minh tồn tại họ $\mathcal A_f\subset\cA$ không quá đếm được sao cho $f$ là $\sigma(\mathcal A_f)$-đo được.
+
+\bt{2.13} Cho $\mu(X)<\infty$, $f_n,g_n,f,g$ đo được, hữu hạn h.k.n., $f_n\to f$ và $g_n\to g$ theo độ đo. Chứng minh $f_ng_n\to fg$ theo độ đo. Khẳng định còn đúng không nếu $\mu(X)=\infty$?
+
+\bt{2.14} Cho $\lambda$ là độ đo Lebesgue trên $[0,1)$ và $\pi:\N\to\N$ là một song ánh. Với $x\in[0,1)$ có biểu diễn nhị phân $x=0,x_1x_2\ldots$ mà dãy $(x_n)$ có vô hạn chữ số $0$ và vô hạn chữ số $1$ (tập $\Omega_0$ các điểm như vậy có $\lambda([0,1)\setminus\Omega_0)=0$), đặt $Tx=0,x_{\pi(1)}x_{\pi(2)}\ldots$. Chứng minh $T$ là song ánh Borel từ $\Omega_0$ lên chính nó (nghịch đảo ứng với $\pi^{-1}$) và $\lambda(T(A))=\lambda(A)$ với mọi tập Borel $A\subset\Omega_0$.
+
+\bt{2.15} Chứng minh nếu $f:\R\to\R$ khả vi tại mọi điểm thì $f'$ là hàm đo được.
 
 %==========================================================
 \section*{Chương 3. Tích phân}
@@ -499,14 +543,20 @@ Với $f\ge0$ đo được, $\nu(A)=\int_Af\,d\mu$ là một độ đo trên $\c
 \begin{dl}[title=Radon--Nikodym]
 Nếu $\mu,\nu$ là các độ đo $\sigma$-hữu hạn và $\nu\ll\mu$ thì tồn tại hàm đo được $f\ge0$ sao cho $\nu(A)=\int_Af\,d\mu$ với mọi $A\in\cA$; $f$ duy nhất h.k.n., ký hiệu $f=\dfrac{d\nu}{d\mu}$.
 \end{dl}
-Tổng quát hơn (phân tích Lebesgue): $\nu=\nu_a+\nu_s$ với $\nu_a\ll\mu$ và $\nu_s\perp\mu$.
+Tổng quát hơn (phân tích Lebesgue): $\nu=\nu_a+\nu_s$ với $\nu_a\ll\mu$ và $\nu_s\perp\mu$. Độ đo $\nu$ gọi là \emph{kỳ dị} đối với $\mu$ ($\nu\perp\mu$) nếu có $D\in\cA$ với $\mu(D)=0$ và $\nu(D^c)=0$. Nếu $\nu\ll\mu$ và $\nu\perp\mu$ thì $\nu=0$.
+\begin{dl}[title=Đặc trưng $\varepsilon$--$\delta$ của liên tục tuyệt đối]
+Cho $\nu$ là độ đo \textbf{hữu hạn}. Khi đó $\nu\ll\mu$ khi và chỉ khi với mọi $\varepsilon>0$ tồn tại $\delta>0$ sao cho $\mu(A)<\delta\Rightarrow\nu(A)<\varepsilon$.
+\end{dl}
+(Chứng minh chiều thuận bằng phản chứng: nếu có $\varepsilon_0$ và $A_n$ với $\mu(A_n)<2^{-n}$, $\nu(A_n)\ge\varepsilon_0$ thì $A=\limsup A_n$ có $\mu(A)=0$ theo Borel--Cantelli nhưng $\nu(A)\ge\limsup\nu(A_n)\ge\varepsilon_0$ vì $\nu$ hữu hạn. Tính hữu hạn của $\nu$ là cần thiết: $\nu(A)=\int_A\frac1x\,dx$ trên $(0,1]$.)
+
+\textbf{Phép thế độ đo.} Nếu $\nu\ll\mu$ và $f=\dfrac{d\nu}{d\mu}$ thì $\displaystyle\int\varphi\,d\nu=\int\varphi f\,d\mu$ với mọi $\varphi$ đo được mà một vế xác định; $\varphi\in L_1(\nu)$ khi và chỉ khi $\varphi f\in L_1(\mu)$.
 
 \subsection{Đạo hàm và tích phân trên $\R$}
 \subsubsection*{3.10.1 Đạo hàm theo kiểu Dini}
 Bốn đạo hàm Dini của $f$ tại $x$: $D^+f$, $D_+f$ (giới hạn trên, dưới của $\frac{f(x+h)-f(x)}{h}$, $h\downarrow0$) và $D^-f$, $D_-f$ (với $h\uparrow0$). $f$ khả vi tại $x$ khi và chỉ khi bốn số này bằng nhau và hữu hạn. Công cụ chính: bổ đề phủ Vitali.
 
 \subsubsection*{3.10.2 Nguyên hàm của hàm khả tích}
-Nếu $f\in L_1[a,b]$ và $F(x)=\int_a^xf\,d\lambda$ thì $F$ liên tục và $F'(x)=f(x)$ h.k.n.
+Nếu $f\in L_1[a,b]$ và $F(x)=\int_a^xf\,d\lambda$ thì $F$ liên tục và $F'(x)=f(x)$ h.k.n. Chính xác hơn, $x$ gọi là \textbf{điểm Lebesgue} của $f$ nếu $f(x)$ hữu hạn và $\displaystyle\lim_{h\to0}\frac1{|h|}\int_{[x,x+h]}|f(t)-f(x)|\,dt=0$ (với $[x,x+h]$ là đoạn nối $x$ và $x+h$). Mọi điểm liên tục của $f$ là điểm Lebesgue, h.k.n. $x\in[a,b]$ là điểm Lebesgue, và tại mỗi điểm Lebesgue $F'(x)=f(x)$.
 
 \subsubsection*{3.10.3 Đạo hàm của hàm có biến phân giới nội}
 Hàm có biến phân giới nội là hiệu của hai hàm tăng. Hàm đơn điệu khả vi h.k.n., đạo hàm khả tích và $\int_a^bf'\,d\lambda\le f(b)-f(a)$ nếu $f$ tăng.
@@ -521,14 +571,27 @@ Hàm Cantor liên tục, tăng, $F'=0$ h.k.n. nhưng $F(0)=0\ne1=F(1)$, nên kh�
 \subsection{Độ đo Hausdorff}
 \subsubsection*{3.11.1 Định nghĩa}
 Với $s\ge0$, $\delta>0$ và $E\subset\R^d$:
-\[
-  \mathcal H^s_\delta(E)=\inf\Bigl\{\sum_i(\operatorname{diam}U_i)^s:\ E\subset\bigcup_iU_i,\ \operatorname{diam}U_i<\delta\Bigr\},\qquad
+\begin{gather*}
+  \mathcal H^s_\delta(E)=\inf\Bigl\{\sum_i(\operatorname{diam}U_i)^s:\ E\subset\bigcup_iU_i,\ \operatorname{diam}U_i<\delta\Bigr\},\\
   \mathcal H^s(E)=\lim_{\delta\downarrow0}\mathcal H^s_\delta(E)=\sup_{\delta>0}\mathcal H^s_\delta(E).
-\]
-$\mathcal H^s$ là độ đo ngoài, mọi tập Borel là $\mathcal H^s$-đo được. \textbf{Chiều Hausdorff}: $\dim_HE=\inf\{s:\ \mathcal H^s(E)=0\}$.
+\end{gather*}
+$\mathcal H^s$ là độ đo ngoài, mọi tập Borel là $\mathcal H^s$-đo được. \textbf{Chiều Hausdorff}: $\dim_HE=\inf\{s:\ \mathcal H^s(E)=0\}=\sup\{s:\ \mathcal H^s(E)=\infty\}$. Với $E\subset\R^d$: $\mathcal H^0$ là độ đo đếm, và $\mathcal H^s\equiv0$ với mọi $s>d$.
+\begin{vd}
+\textbf{Chiều Hausdorff của tập Cantor} $C=\bigcap_nC_n$, trong đó $C_n$ gồm $2^n$ đoạn độ dài $3^{-n}$. Đặt $s=\dfrac{\ln2}{\ln3}$, tức $2\cdot3^{-s}=1$.
+
+\emph{Chặn trên.} $C_n$ phủ $C$ bởi $2^n$ đoạn đường kính $3^{-n}$, nên khi $3^{-n}<\delta$: $\mathcal H^s_\delta(C)\le2^n3^{-ns}=1$. Vậy $\mathcal H^s(C)\le1$, suy ra $\dim_HC\le s$.
+
+\emph{Chặn dưới.} Gọi $\nu$ là độ đo xác suất Cantor trên $C$, với $\nu(I)=2^{-n}$ cho mỗi đoạn $I$ của $C_n$. Hai đoạn khác nhau của $C_n$ cách nhau ít nhất $3^{-n}$, nên tập $U$ với $\operatorname{diam}U<3^{-n}$ cắt không quá một đoạn của $C_n$, do đó $\nu(U)\le2^{-n}$. Nếu $3^{-(n+1)}\le\operatorname{diam}U<3^{-n}$ thì $\nu(U)\le2^{-n}=(3^{-n})^s\le3^s(\operatorname{diam}U)^s$; bất đẳng thức $\nu(U)\le3^s(\operatorname{diam}U)^s$ hiển nhiên đúng khi $\operatorname{diam}U\ge1$ hoặc $U$ là một điểm ($\nu$ không có nguyên tử). Với phủ bất kỳ $(U_i)$ của $C$: $1=\nu(C)\le\sum_i\nu(U_i)\le3^s\sum_i(\operatorname{diam}U_i)^s$, nên $\mathcal H^s(C)\ge3^{-s}>0$.
+
+Vậy $0<\mathcal H^s(C)<\infty$ và $\dim_HC=\dfrac{\ln2}{\ln3}$.
+\end{vd}
 
 \subsubsection*{3.11.2 Hằng số chuẩn hóa}
-Dùng $\alpha(s)\bigl(\tfrac{\operatorname{diam}U_i}2\bigr)^s$ thay cho $(\operatorname{diam}U_i)^s$, với $\alpha(s)=\dfrac{\pi^{s/2}}{\Gamma(s/2+1)}$ (thể tích hình cầu đơn vị khi $s$ nguyên). Khi đó $\mathcal H^d$ trùng với độ đo Lebesgue $\lambda$ trên $\R^d$.
+Dùng $\alpha(s)\bigl(\tfrac{\operatorname{diam}U_i}2\bigr)^s$ thay cho $(\operatorname{diam}U_i)^s$, với $\alpha(s)=\dfrac{\pi^{s/2}}{\Gamma(s/2+1)}$ (thể tích hình cầu đơn vị khi $s$ nguyên). Khi đó $\mathcal H^d$ trùng với độ đo Lebesgue $\lambda$ trên $\R^d$. Bước then chốt là bất đẳng thức đẳng kính:
+\begin{dl}[title=Bất đẳng thức đẳng kính]
+Với mọi tập Borel bị chặn $A\subset\R^d$: $\ \lambda(A)\le\alpha(d)\bigl(\tfrac{\operatorname{diam}A}{2}\bigr)^d$, tức thể tích của $A$ không vượt quá thể tích hình cầu có cùng đường kính.
+\end{dl}
+Chứng minh dùng \textbf{đối xứng hóa Steiner}: viết $x=(t,y)\in\R\times\R^{d-1}$, $A_y=\{t:\ (t,y)\in A\}$ và $S_1A=\{(t,y):\ |t|<\tfrac12\lambda(A_y)\}$. Khi đó $S_1A$ là tập Borel, $\lambda_d(S_1A)=\lambda_d(A)$ (Fubini) và $\operatorname{diam}S_1A\le\operatorname{diam}A$. Áp dụng lần lượt theo từng tọa độ được $S_d\cdots S_1A$ đối xứng qua gốc, cùng thể tích, đường kính không tăng, nên nằm trong hình cầu tâm $0$ đường kính $\operatorname{diam}A$.
 
 \subsection{Thế biến}
 \subsubsection*{3.12.1 Độ đo ảnh và phép thế biến tổng quát}
@@ -550,7 +613,127 @@ Nếu $T:U\to V$ là vi phôi $C^1$ giữa các tập mở của $\R^d$ thì
 Nếu $T$ là ánh xạ Lipschitz với hằng số $L$ thì $\mathcal H^s(T(E))\le L^s\mathcal H^s(E)$; phép đồng dạng tỷ số $r$ nhân $\mathcal H^s$ với $r^s$. Với $T:\R^d\to\R^m$ Lipschitz và đơn ánh ($d\le m$) có công thức diện tích $\mathcal H^d(T(E))=\int_EJ_T\,d\lambda$, $J_T=\sqrt{\det(DT^{\top}DT)}$.
 
 \subsection*{Bài tập Chương 3}
-Bổ sung sau khi có giáo trình.
+Ký hiệu $L^+$ là tập các hàm đo được $X\to[0,\infty]$; quy ước $0\cdot\infty=0$. Trong các bài, $(X,\cA,\mu)$ là không gian với độ đo.
+
+\bt{3.1} Cho $f,g\in L^+$ và $\alpha\in[0,\infty)$. Chứng minh $\int\alpha f\,d\mu=\alpha\int f\,d\mu$, $\ \int(f+g)\,d\mu=\int f\,d\mu+\int g\,d\mu$, và $f\le g\Rightarrow\int f\,d\mu\le\int g\,d\mu$.
+
+\bt{3.2} Cho $\alpha_n\ge0$, $x_n\in X$ ($n\in\N$) và $\mu(A)=\sum_{n:\ x_n\in A}\alpha_n$ với $A\subset X$ (độ đo trên $(X,2^X)$). Chứng minh với mọi $f:X\to[0,\infty]$: $\int_Xf\,d\mu=\sum_{n}\alpha_nf(x_n)$.
+
+\bt{3.3} Cho $f$ đo được và $N\in\cA$ với $\mu(N)=0$. Chứng minh $\int_Nf\,d\mu=0$.
+
+\bt{3.4} Cho $f=g$ h.k.n. Cho ví dụ chứng tỏ $f$ đo được không kéo theo $g$ đo được. Chứng minh nếu $\mu$ đầy đủ thì $g$ đo được.
+
+\bt{3.5} Cho $f(x)=\dfrac{\sin x}{x}$ trên $(0,\infty)$. (a) Chứng minh $f$ thác triển liên tục tới $x=0$. (b) Chứng minh $\lim_{a\to\infty}\int_0^af(x)\,dx$ tồn tại và hữu hạn (tích phân Riemann suy rộng). (c) Chứng minh $f$ không khả tích Lebesgue trên $(0,\infty)$.
+
+\bt{3.6} Dùng bổ đề Fatou chứng minh với dãy $A_n\in\cA$: (a) $\mu(\liminf A_n)\le\liminf\mu(A_n)$; (b) nếu $\mu$ hữu hạn thì $\mu(\limsup A_n)\ge\limsup\mu(A_n)$.
+
+\bt{3.7} Cho $f$ đo được sao cho $\int f^+\,d\mu$ và $\int f^-\,d\mu$ không đồng thời bằng $\infty$, và $m(A)=\int_Af\,d\mu$. Tìm khai triển Hahn--Jordan của độ đo dấu $m$.
+
+\bt{3.8} Chứng minh độ đo Dirac $\delta_a$ trên $\cB(\R)$ không có mật độ đối với độ đo Lebesgue $\lambda$.
+
+\medskip
+\textbf{Tích phân Darboux--Young (bài 3.9--3.12).} Với $f:X\to[0,\infty)$ và phân hoạch hữu hạn $P=\{A_1,\ldots,A_n\}$ của $X$ thành các tập đo được khác rỗng, đặt
+\[
+  U(f,P)=\sum_i\Bigl(\sup_{A_i}f\Bigr)\mu(A_i),\qquad L(f,P)=\sum_i\Bigl(\inf_{A_i}f\Bigr)\mu(A_i),
+\]
+và gọi $\int^*f\,d\mu=\inf_PU(f,P)$ là \emph{tích phân trên}, $\int_*f\,d\mu=\sup_PL(f,P)$ là \emph{tích phân dưới}.
+
+\bt{3.9} Cho $f\ge0$ đo được. Chứng minh nếu $\mu(\{f>0\})=\infty$, hoặc $\mu(\{f>\alpha\})>0$ với mọi $\alpha>0$, thì $\int^*f\,d\mu=\infty$.
+
+\bt{3.10} (a) Nếu phân hoạch $Q$ mịn hơn $P$ (mỗi phần tử của $Q$ nằm trong một phần tử của $P$) thì $U(f,Q)\le U(f,P)$ và $L(f,Q)\ge L(f,P)$. Suy ra $\int_*f\,d\mu\le\int^*f\,d\mu$.
+(b) Cho $\mu(X)<\infty$, $f$ đo được và $0\le f\le M$. Chứng minh $\int_*f\,d\mu=\int^*f\,d\mu$ (gọi là tích phân Darboux--Young). \emph{Gợi ý:} với $\varepsilon>0$, $N\varepsilon>M$, dùng các tập $A_i=\{i\varepsilon\le f<(i+1)\varepsilon\}$, $i=0,\ldots,N-1$ (bỏ tập rỗng) để có $U(f,P)-L(f,P)\le\varepsilon\mu(X)$.
+
+\bt{3.11} Cho $A\subset X$ bất kỳ (không cần đo được). Chứng minh $\int^*\1_A\,d\mu=\inf\{\mu(B):\ B\in\cA,\ B\supset A\}$ và $\int_*\1_A\,d\mu=\sup\{\mu(B):\ B\in\cA,\ B\subset A\}$. Suy ra đẳng thức $\int_*f=\int^*f$ có thể sai khi $f$ không đo được. Chứng minh nếu $\mu(X)<\infty$ và $f$ đo được, bị chặn thì tích phân Darboux--Young trùng với tích phân Lebesgue.
+
+\bt{3.12} Cho $\mu(X)<\infty$ và $f$ đo được, bị chặn. Chứng minh với mọi $\varepsilon>0$ tồn tại phân hoạch hữu hạn $P$ của $X$ thành các tập đo được sao cho với mọi phân hoạch $Q=\{B_j\}$ mịn hơn $P$ và mọi $x_j\in B_j$:
+\[
+  \Bigl|\int_Xf\,d\mu-\sum_jf(x_j)\mu(B_j)\Bigr|<\varepsilon.
+\]
+
+\medskip
+\bt{3.13} Cho $f$ khả tích trên $A$ và $A_t=\{x\in A:\ |f(x)|\ge t\}$. Chứng minh $\lim_{t\to\infty}t\,\mu(A_t)=0$.
+
+\bt{3.14} Cho $A$ đo được và $f\ge0$ đo được trên $A$. Với $\varepsilon>0$ đặt $A_n=\{x\in A:\ n\varepsilon\le f(x)<(n+1)\varepsilon\}$ và $S(f,\varepsilon)=\varepsilon\sum_{n\ge1}n\,\mu(A_n)$ (tổng Lebesgue). Chứng minh: nếu $f$ khả tích trên $A$ thì $S(f,\varepsilon)<\infty$ với mọi $\varepsilon>0$ và $\lim_{\varepsilon\to0}S(f,\varepsilon)=\int_Af\,d\mu$. Ngược lại, nếu $\mu(A)<\infty$ và $S(f,\varepsilon)<\infty$ với một $\varepsilon>0$ thì $f$ khả tích trên $A$.
+
+\bt{3.15} (Định lý giá trị trung bình.) Cho $f$ đo được, $g$ khả tích và $\alpha\le f\le\beta$ h.k.n. Chứng minh tồn tại $\gamma\in[\alpha,\beta]$ sao cho $\int_Xf|g|\,d\mu=\gamma\int_X|g|\,d\mu$.
+
+\bt{3.16} Cho $\mu(X)<\infty$ và $A_1,\ldots,A_n\in\cA$ sao cho mỗi $x\in X$ thuộc ít nhất $q$ tập trong số đó. Chứng minh tồn tại $i$ với $\mu(A_i)\ge\dfrac{q\,\mu(X)}{n}$.
+
+\bt{3.17} Cho $f:(a,b)\times X\to\R$ với $f(t,\cdot)$ khả tích với mọi $t\in(a,b)$, và $F(t)=\int_Xf(t,x)\,\mu(dx)$.
+(a) Giả sử với h.k.n. $x$, hàm $t\mapsto f(t,x)$ liên tục tại $t_0$, và tồn tại $g$ khả tích sao cho với mọi $t$ trong một lân cận của $t_0$: $|f(t,x)|\le g(x)$ h.k.n. Chứng minh $F$ liên tục tại $t_0$.
+(b) Giả sử tồn tại $A\in\cA$ với $\mu(X\setminus A)=0$ sao cho $t\mapsto f(t,x)$ khả vi trên $(a,b)$ với mọi $x\in A$, và tồn tại $g$ khả tích với $|\partial_tf(t,x)|\le g(x)$ với mọi $x\in A$, $t\in(a,b)$. Chứng minh $F$ khả vi trên $(a,b)$ và $F'(t)=\int_X\partial_tf(t,x)\,\mu(dx)$.
+
+\bt{3.18} Cho $X=[0,1]$, $\mu=\lambda$ và $f(t,x)=\1_{(t,1]}(x)$ với $t\in(0,1)$. Chứng minh với mỗi $t\in(0,1)$ ta có $\partial_tf(t,x)=0$ với mọi $x\ne t$ (nên h.k.n. theo $x$), nhưng $F(t)=\int_Xf(t,x)\,dx=1-t$ có $F'(t)=-1\ne0=\int_X\partial_tf(t,x)\,dx$. Điều này có mâu thuẫn với bài 3.17(b) không?
+
+\bt{3.19} Cho $f$ khả tích. Chứng minh tồn tại dãy hàm đơn giản $f_n$ với $\int|f-f_n|\,d\mu\to0$. Hơn nữa, nếu $\cA_0$ là đại số sinh ra $\cA$ và $\mu|_{\cA_0}$ là $\sigma$-hữu hạn thì có thể chọn $f_n$ là hàm đơn giản $\cA_0$-đo được.
+
+\bt{3.20} Cho $f,g\in L^+$ với $\int_Af\,d\mu=\int_Ag\,d\mu$ với mọi $A\in\cA$. Chứng minh nếu $\mu$ $\sigma$-hữu hạn thì $f=g$ h.k.n. Cho ví dụ chứng tỏ kết luận có thể sai nếu $\mu$ không $\sigma$-hữu hạn.
+
+\bt{3.21} Chứng minh nếu $f\in L_1(\R,\lambda)$ thì $\lim_{h\to0}\int_\R|f(x+h)-f(x)|\,dx=0$.
+
+\bt{3.22} Cho $f,g\in L^+$ với $\int_Af\,d\mu\le\int_Ag\,d\mu$ với mọi $A\in\cA$. Chứng minh nếu tập $\{f>0,\ g<\infty\}$ là $\sigma$-hữu hạn (đối với $\mu$) thì $f\le g$ h.k.n. Chứng minh điều kiện này thỏa mãn nếu độ đo $\nu(A)=\int_Af\,d\mu$ là $\sigma$-hữu hạn.
+
+\bt{3.23} Hai độ đo $\sigma$-hữu hạn $\mu,\nu$ gọi là \emph{tương đương} nếu $\mu\ll\nu$ và $\nu\ll\mu$. Gọi $f=\dfrac{d\nu}{d\mu}$, $g=\dfrac{d\mu}{d\nu}$. Tìm mối liên hệ giữa $f$ và $g$.
+
+\bt{3.24} Cho $\mu$ hữu hạn và $\nu\ll\mu$. Chứng minh nếu $\nu$ hữu hạn thì với mọi $\varepsilon>0$ tồn tại $\delta>0$ sao cho $\mu(A)<\delta\Rightarrow\nu(A)<\varepsilon$. Chỉ ra rằng kết luận có thể sai nếu $\nu$ không hữu hạn.
+
+\bt{3.25} Cho ví dụ hai độ đo $\mu,\nu$ trên cùng một không gian đo, $\nu$ hữu hạn, $\nu\ll\mu$, nhưng $\nu$ không có mật độ đối với $\mu$ (định lý Radon--Nikodym có thể sai khi $\mu$ không $\sigma$-hữu hạn).
+
+\bt{3.26} Cho $\mu$ $\sigma$-hữu hạn, $B\in\cA$ và $\nu(A)=\mu(A\cap B)$. Chứng minh $\nu\ll\mu$ và tìm $\dfrac{d\nu}{d\mu}$.
+
+\bt{3.27} (Định lý Scheffé.) Cho $f_n,f\in L_1(\mu)$, $f_n,f\ge0$, $\nu_n(A)=\int_Af_n\,d\mu$, $\nu(A)=\int_Af\,d\mu$. Giả sử $\nu_n(X)=\nu(X)$ với mọi $n$ và $f_n\to f$ h.k.n. Chứng minh
+\[
+  \sup_{A\in\cA}|\nu_n(A)-\nu(A)|\le\int_X|f_n-f|\,d\mu\to0\quad\text{khi }n\to\infty.
+\]
+
+\bt{3.28} Với các giả thiết $\nu_n(X)=\nu(X)<\infty$ như bài 3.27, chứng minh
+\[
+  \sup_{A\in\cA}|\nu_n(A)-\nu(A)|=\frac12\int_X|f_n-f|\,d\mu.
+\]
+
+\bt{3.29} Chứng minh kết luận $\int_X|f_n-f|\,d\mu\to0$ của bài 3.27 vẫn đúng nếu chỉ giả thiết $f_n\to f$ h.k.n. và $\lim_n\nu_n(X)=\nu(X)$.
+
+\bt{3.30} Cho $x_{nm}\ge0$ và $x_m\ge0$ sao cho $\sum_mx_{nm}=\sum_mx_m<\infty$ với mọi $n$ và $\lim_nx_{nm}=x_m$ với mọi $m$. Dùng định lý Scheffé (với độ đo đếm trên $\N$) chứng minh $\lim_n\sum_m|x_{nm}-x_m|=0$. Suy ra nếu $(y_m)$ bị chặn thì $\lim_n\sum_my_mx_{nm}=\sum_my_mx_m$.
+
+\bt{3.31} Cho $(X_i,\mathcal X_i,\mu_i)$, $i=1,2$, là các không gian với độ đo đầy đủ. Chứng minh không gian tích $(X_1\times X_2,\ \mathcal X_1\otimes\mathcal X_2,\ \mu_1\otimes\mu_2)$ có thể không đầy đủ. (\emph{Gợi ý:} $X_1=X_2=[0,1]$ với $\sigma$-đại số các tập đo được Lebesgue; xét $\{0\}\times N$ với $N$ không đo được.)
+
+\bt{3.32} Cho $\mu_1=\lambda$ trên $\cB([0,1])$, $\mu_2$ là độ đo đếm trên $\cB([0,1])$ và $D=\{(x,y)\in[0,1]^2:\ x=y\}$. Tính $\int\bigl(\int\1_D\,d\mu_2\bigr)d\mu_1$ và $\int\bigl(\int\1_D\,d\mu_1\bigr)d\mu_2$ để chứng tỏ tính $\sigma$-hữu hạn là cần thiết trong định lý Tonelli.
+
+\bt{3.33} Cho $(X,\mathcal X,\mu)$ $\sigma$-hữu hạn và $f:X\to[0,\infty]$ đo được. Chứng minh
+\[
+  \int_Xf\,d\mu=(\mu\otimes\lambda)\bigl(\{(x,y)\in X\times\R:\ 0\le y\le f(x)\}\bigr).
+\]
+
+\bt{3.34} Cho $f\in L_1[a,b]$. Điểm $x$ gọi là \emph{điểm Lebesgue} của $f$ nếu $f(x)$ hữu hạn và $\lim_{h\to0}\frac1{|h|}\int_{[x,x+h]}|f(t)-f(x)|\,dt=0$ (với $[x,x+h]$ là đoạn nối $x$ và $x+h$).
+(a) Chứng minh nếu $f$ liên tục tại $x$ thì $x$ là điểm Lebesgue.
+(b) Chứng minh tại mỗi điểm Lebesgue $x$, hàm $F(x)=\int_a^xf(t)\,dt$ khả vi và $F'(x)=f(x)$.
+(c) Cho ví dụ điểm Lebesgue mà $f$ không liên tục tại đó.
+(d) Chứng minh h.k.n. $x\in[a,b]$ là điểm Lebesgue. \emph{Gợi ý:} với $r\in\mathbb Q$, tập $E_r=\bigl\{x:\ \lim_{h\downarrow0}\frac1h\int_x^{x+h}|f(t)-r|\,dt=|f(x)-r|\bigr\}$ có $\lambda([a,b]\setminus E_r)=0$ (mục 3.10.2 áp dụng cho $|f-r|$), và $\bigcap_{r\in\mathbb Q}E_r$ (loại các điểm $f$ vô hạn) là tập cần tìm.
+
+\bt{3.35} Cho $f:\R\to\R$ thỏa $|f(x)-f(y)|\le k|x-y|$ với mọi $x,y$. Chứng minh $f$ khả vi h.k.n. và $|f'|\le k$ h.k.n. Điều ngược lại (hàm khả vi h.k.n. với đạo hàm bị chặn cốt yếu thì là hàm Lipschitz) có đúng không?
+
+\bt{3.36} Cho $F:\R\to\R$ tăng, liên tục phải và $\mu_F$ là độ đo Lebesgue--Stieltjes tương ứng. Chứng minh $F$ liên tục tuyệt đối trên mọi đoạn bị chặn khi và chỉ khi với mọi tập Borel bị chặn $A$, hàm $x\mapsto\mu_F(A+x)$ liên tục trên $\R$.
+
+\bt{3.37} Với tập Borel bị chặn $A\subset\R^2$ và $y\in\R$ đặt $A_y=\{t:\ (t,y)\in A\}$ và $S_1A=\{(t,y):\ |t|<\tfrac12\lambda(A_y)\}$ (đối xứng hóa Steiner đối với đường thẳng $x_1=0$); $S_2A$ được định nghĩa tương tự với vai trò hai tọa độ đổi chỗ. Cho $A$ là một tam giác, hãy mô tả $S_2S_1A$ và kiểm tra $\lambda_2(S_2S_1A)=\lambda_2(A)$, $\operatorname{diam}S_2S_1A\le\operatorname{diam}A$.
+
+\bt{3.38} Chứng minh nếu $A\subset\R^d$ compact và $s\ge0$ thì trong định nghĩa của $\mathcal H^s_\delta$ (mục 3.11.1) chỉ cần xét phủ hữu hạn bằng các tập mở: với mọi $\delta,\eta>0$ tồn tại các tập mở $B_1,\ldots,B_n$ với $\operatorname{diam}B_k<\delta$, $A\subset\bigcup_kB_k$ và $\sum_k(\operatorname{diam}B_k)^s<\mathcal H^s_\delta(A)+\eta$.
+
+\bt{3.39} Cho $f:[a,b]\to\R^d$ liên tục (một \emph{đường cong}). \emph{Độ dài} của $f$ là $L(f)=\sup\sum_{i=1}^n\lVert f(t_i)-f(t_{i-1})\rVert$, supremum lấy trên mọi phân hoạch $a=t_0<t_1<\cdots<t_n=b$; $f$ gọi là \emph{cầu trường được} nếu $L(f)<\infty$. Ký hiệu $\ell[u,v]$ là độ dài của $f|_{[u,v]}$ và $\ell(t)=\ell[a,t]$. Chứng minh:
+\begin{enumerate}[nosep,label=(\arabic*)]
+  \item $\ell[u,v]=\ell[u,t]+\ell[t,v]$ với mọi $u<t<v$.
+  \item Nếu $f$ cầu trường được và $s<t$ thì $\lVert f(t)-f(s)\rVert\le\ell[s,t]=\ell(t)-\ell(s)$. Từ đó $\mathcal H^1\bigl(f([a,b])\bigr)\le L(f)$ (với $s=1$ hai cách định nghĩa $\mathcal H^1$ ở 3.11.1 và 3.11.2 trùng nhau, và $\mathcal H^1$ của một đoạn thẳng bằng độ dài của nó).
+  \item Có thể xảy ra $\mathcal H^1\bigl(f([a,b])\bigr)<L(f)$.
+  \item $\lVert f(b)-f(a)\rVert\le\mathcal H^1\bigl(f([a,b])\bigr)$.
+  \item Nếu $f$ đơn ánh thì $\mathcal H^1\bigl(f([a,b])\bigr)=L(f)$.
+  \item Nếu $f$ cầu trường được thì $\ell$ liên tục.
+  \item Nếu $f\in C^1$ thì $L(f)=\int_a^b\lVert f'(t)\rVert\,dt$.
+\end{enumerate}
+
+\bt{3.40} Cho $m\ge2$ và $f:[a,b]\times[c,d]\to\R^m$ thuộc lớp $C^1$ và đơn ánh (một \emph{mặt cong}). Chứng minh công thức diện tích
+\[
+  \mathcal H^2\bigl(f([a,b]\times[c,d])\bigr)=\int_{[a,b]\times[c,d]}\sqrt{\det\bigl(Df^{\top}Df\bigr)}\,d\lambda_2,
+\]
+với $\mathcal H^2$ chuẩn hóa theo mục 3.11.2, và so sánh với kết quả (7) của bài 3.39.
 
 %==========================================================
 \section*{Chương 4. Không gian $\cL_p(X,\cA,\mu)$}
@@ -574,12 +757,22 @@ Do $(a+b)^p\le a^p+b^p$ với $a,b\ge0$, ta có $\int|f+g|^p\le\int|f|^p+\int|g|
 
 \subsection{Khả tích đều}
 \begin{dn}
-Cho $\mu(X)<\infty$. Họ $\mathcal F\subset L_1$ gọi là \textbf{khả tích đều} nếu $\displaystyle\lim_{c\to\infty}\ \sup_{f\in\mathcal F}\int_{\{|f|>c\}}|f|\,d\mu=0$.
+Họ hàm đo được $\mathcal F$ gọi là \textbf{khả tích đều} nếu với mọi $\varepsilon>0$ tồn tại hàm khả tích $g\ge0$ sao cho $\displaystyle\sup_{f\in\mathcal F}\int_{\{|f|\ge g\}}|f|\,d\mu\le\varepsilon$.
 \end{dn}
+Họ khả tích đều thì bị chặn trong $L_1$, vì $\int|f|\le\int g+\varepsilon$. Mọi họ hữu hạn các hàm khả tích, và mọi họ bị trội bởi một hàm khả tích, đều khả tích đều. Khi $\mu(X)<\infty$, định nghĩa này tương đương với $\displaystyle\lim_{c\to\infty}\sup_{f\in\mathcal F}\int_{\{|f|>c\}}|f|\,d\mu=0$ (lấy $g\equiv c$; ngược lại dùng $\int_{\{g>c\}}g\to0$).
+\begin{vd}
+Trên $[0,1]$ với độ đo Lebesgue, $f_n=n\1_{(0,1/n)}$ bị chặn trong $L_1$ ($\int f_n=1$) và $f_n\to0$ h.k.n., nhưng $\int_{\{f_n>c\}}f_n=1$ khi $n>c$, nên $(f_n)$ \emph{không} khả tích đều, và $\int f_n\not\to\int0$.
+\end{vd}
 \begin{dl}[title=Vitali]
-Cho $\mu(X)<\infty$ và $f_n\to f$ theo độ đo (hoặc h.k.n.). Khi đó $\lVert f_n-f\rVert_1\to0$ khi và chỉ khi $(f_n)$ khả tích đều.
+Cho $f_n\in L_1$ và $f_n\to f$ theo độ đo. Khi đó $\lVert f_n-f\rVert_1\to0$ khi và chỉ khi $(f_n)$ khả tích đều.
 \end{dl}
-Tiêu chuẩn de la Vallée-Poussin: nếu $\sup_n\int\Phi(|f_n|)\,d\mu<\infty$ với $\Phi(t)/t\to\infty$ thì $(f_n)$ khả tích đều.
+\begin{dl}[title=Tiêu chuẩn de la Vallée-Poussin]
+Cho $\mu(X)<\infty$. Nếu $\Phi:[0,\infty)\to[0,\infty)$ đo được Borel, $\Phi(t)/t\to\infty$ khi $t\to\infty$, và $\sup_{f\in\mathcal F}\int\Phi(|f|)\,d\mu<\infty$ thì $\mathcal F$ khả tích đều. Ngược lại, nếu $\mathcal F$ khả tích đều thì có $\Phi$ lồi, tăng với tính chất đó.
+\end{dl}
+\begin{dl}[title=Dunford--Pettis]
+Cho $\mu(X)<\infty$ và $\mathcal F\subset L_1(\mu)$. Các khẳng định sau tương đương: (a) $\mathcal F$ khả tích đều; (b) $\mathcal F$ compact tương đối đối với tôpô yếu $\sigma(L_1,L_\infty)$; (c) mọi dãy trong $\mathcal F$ có dãy con hội tụ yếu trong $L_1$.
+\end{dl}
+Lưu ý: compact tương đối \emph{theo chuẩn} là điều kiện mạnh hơn khả tích đều. Dãy Rademacher $r_n(x)=\operatorname{sign}\sin(2^n\pi x)$ trên $[0,1]$ khả tích đều vì $|r_n|\le1$, nhưng $\lVert r_n-r_m\rVert_1=1$ với $n\ne m$ nên không có dãy con hội tụ theo chuẩn.
 
 \subsection{Các không gian đối ngẫu của $\cL_p$}
 Với $g\in L_q$ ($\frac1p+\frac1q=1$), $\Lambda_g(f)=\int fg\,d\mu$ là phiếm hàm tuyến tính liên tục trên $L_p$, $\lVert\Lambda_g\rVert=\lVert g\rVert_q$.
@@ -587,10 +780,30 @@ Với $g\in L_q$ ($\frac1p+\frac1q=1$), $\Lambda_g(f)=\int fg\,d\mu$ là phiếm
   \item $1<p<\infty$: $(L_p)^*\cong L_q$.
   \item $p=1$, $\mu$ $\sigma$-hữu hạn: $(L_1)^*\cong L_\infty$.
   \item $0<p<1$, độ đo Lebesgue trên $[0,1]$: $(L_p)^*=\{0\}$.
+  \item $p=\infty$: $L_1$ nhúng vào $(L_\infty)^*$ nhưng nói chung $L_1\subsetneq(L_\infty)^*$ (bài 4.9).
 \end{itemize}
 Chứng minh các khẳng định đầu dựa vào định lý Radon--Nikodym (mục 3.9).
 
 \subsection*{Bài tập Chương 4}
-Bổ sung sau khi có giáo trình.
+\bt{4.1} Cho $1\le p<\infty$, $(f_n)$ là dãy Cauchy trong $L_p$ và $f_n\to f$ h.k.n. với $f$ đo được. Chứng minh $f\in L_p$ và $\lVert f_n-f\rVert_p\to0$.
+
+\bt{4.2} Cho $\mu(X)<\infty$, $f$ đo được và $1\le p'\le p<\infty$. Chứng minh $\lVert f\rVert_{p'}\le\lVert f\rVert_p\,\mu(X)^{\frac1{p'}-\frac1p}$. Suy ra $L_p\subset L_{p'}$, hội tụ trong $L_p$ kéo theo hội tụ trong $L_{p'}$, và nói riêng $L_p\subset L_1$.
+
+\bt{4.3} Chứng minh nếu bỏ giả thiết $\mu(X)<\infty$ thì $f\in L_p$ với $p>1$ không kéo theo $f\in L_1$.
+
+\bt{4.4} (a) Cho $\mu(X)<\infty$ và $f$ đo được. Chứng minh $\lim_{p\to\infty}\lVert f\rVert_p=\lVert f\rVert_\infty$ (trong $[0,\infty]$).
+(b) Cho $f_n\to f$ trong $L_1$ và $g_n\to g$ trong $L_\infty$ (tức $\lVert g_n-g\rVert_\infty\to0$). Chứng minh $f_ng_n\to fg$ trong $L_1$ (trường hợp $p=1$, $q=\infty$ của định lý về tích hai dãy hội tụ trong $L_p$ và $L_q$).
+
+\bt{4.5} Cho họ hàm đo được $(f_i)_{i\in I}$ sao cho với mọi $\varepsilon>0$ tồn tại hàm khả tích $h\ge0$ thỏa $\sup_{i\in I}\int_X(|f_i|-h)^+\,d\mu\le\varepsilon$. Chứng minh $(f_i)$ khả tích đều.
+
+\bt{4.6} Cho $\mu(X)<\infty$, $f_n\in L_1$ và $f_n\to f$ đều trên $X$. Chứng minh $f\in L_1$. Cho ví dụ chứng tỏ giả thiết $\mu(X)<\infty$ không thể bỏ.
+
+\bt{4.7} Không gian định chuẩn gọi là \emph{chuẩn chặt} nếu $\lVert x+y\rVert=\lVert x\rVert+\lVert y\rVert$ chỉ xảy ra khi $x=0$ hoặc $y=\alpha x$ với $\alpha\ge0$. Chứng minh $L_p(\lambda)$ là không gian chuẩn chặt với $1<p<\infty$.
+
+\bt{4.8} Cho $I\subset\R$ là một khoảng và $g\in L_\infty(I)$. Chứng minh với mọi $\varepsilon>0$ tồn tại $f\in L_1(I)$, $\lVert f\rVert_1\ne0$, sao cho $\int_Ifg\,dx\ge\lVert f\rVert_1\bigl(\lVert g\rVert_\infty-\varepsilon\bigr)$. Suy ra phiếm hàm $f\mapsto\int_Ifg\,dx$ trên $L_1(I)$ có chuẩn $\lVert g\rVert_\infty$.
+
+\bt{4.9} Cho $X=[0,1]$, xét phiếm hàm $G(f)=f(1)$ trên $C(X)\subset L_\infty(X)$. Dùng định lý Hahn--Banach mở rộng $G$ thành phiếm hàm tuyến tính liên tục $\Phi$ trên $L_\infty(X)$. Chứng minh không tồn tại $g\in L_1(X)$ với $\Phi(f)=\int_Xfg\,d\lambda$ với mọi $f\in L_\infty(X)$; từ đó ánh xạ tự nhiên $L_1(X)\to(L_\infty(X))^*$ không toàn ánh. (\emph{Gợi ý:} xét $f_n(x)=x^n$.)
+
+\bt{4.10} Xác định không gian đối ngẫu $(L_p[0,1])^*$, tức các phiếm hàm tuyến tính liên tục đối với metric $d_p$, khi $0<p<1$ và độ đo là độ đo Lebesgue.
 
 \end{document}
