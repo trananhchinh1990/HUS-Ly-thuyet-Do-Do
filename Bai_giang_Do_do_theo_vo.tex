@@ -1,0 +1,544 @@
+% !TEX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\theoremstyle{definition}
+\newtheorem{dn}{Định nghĩa}[section]
+\newtheorem{vd}[dn]{Ví dụ}
+\theoremstyle{plain}
+\newtheorem{dl}[dn]{Định lý}
+\newtheorem{md}[dn]{Mệnh đề}
+\renewcommand{\proofname}{Chứng minh}
+\renewcommand{\contentsname}{Mục lục}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Rb}{\overline{\mathbb R}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\sm}{\setminus}
+\DeclareMathOperator*{\esssup}{ess\,sup}
+\DeclareMathOperator*{\essinf}{ess\,inf}
+
+\title{\textbf{LÝ THUYẾT ĐỘ ĐO VÀ TÍCH PHÂN}\\[4pt]\large Bài giảng theo trình tự trên lớp}
+\author{ZetaFlyer}
+\date{23/12/2026}
+
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{2.6em}}
+\makeatother
+\setcounter{tocdepth}{1}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\part*{Chương 1. Vành, đại số và độ đo}
+\addcontentsline{toc}{part}{Chương 1. Vành, đại số và độ đo}
+
+Muốn đo một thứ gì thì phải có \emph{vật để đo} (một họ các tập) và \emph{đồ đo} (một độ đo). Trong toàn chương, $X$ là một tập khác rỗng, $2^X$ là họ mọi tập con của $X$, $A^c=X\sm A$.
+
+\section{Giới hạn của dãy tập. Dàn}
+
+Hàm chỉ tiêu của $A\subset X$: $\1_A(x)=1$ nếu $x\in A$, $\1_A(x)=0$ nếu $x\notin A$.
+
+\begin{dn}
+Cho dãy tập $(A_n)$.
+\[
+\limsup A_n=\bigcap_{N}\bigcup_{n>N}A_n,\qquad \liminf A_n=\bigcup_{N}\bigcap_{n>N}A_n .
+\]
+\end{dn}
+Đặt $f_n=\1_{A_n}$. Khi đó $\limsup f_n=\1_{\limsup A_n}$ và $\liminf f_n=\1_{\liminf A_n}$. Thật vậy, $f_n(x)$ chỉ nhận giá trị $0,1$ nên $\limsup f_n(x)=1$ khi và chỉ khi với mọi $N$ có $n>N$ để $x\in A_n$, tức $x$ thuộc \emph{vô hạn} tập $A_n$. Tương tự, $\liminf f_n(x)=1$ khi và chỉ khi có $N$ sao cho $x\in A_n$ với mọi $n>N$.
+
+\textbf{Dàn.} Cho tập $E$ với quan hệ thứ tự $\le$ (phản xạ, phản đối xứng, bắc cầu). Phần tử $a$ là \emph{cận trên} của $A\subset E$ nếu $x\le a$ với mọi $x\in A$; cận trên nhỏ nhất, nếu có, là $\sup A$. Cận dưới và $\inf A$ định nghĩa tương tự. $E$ là một \emph{dàn} nếu mọi tập gồm hai phần tử đều có cả $\sup$ và $\inf$.
+
+\begin{vd}
+(a) Trên $\R^2$ đặt $(a_1,b_1)\le(a_2,b_2)$ nếu $a_1\le a_2$ và $b_1\le b_2$. Khi đó $\sup=(\max a_i,\max b_i)$, $\inf=(\min a_i,\min b_i)$.
+
+(b) Các hàm $f:A\to\R$ với $f\le g$ nghĩa là $f(x)\le g(x)$ mọi $x$: $\sup\{f,g\}(x)=\max\{f(x),g(x)\}$, $\inf\{f,g\}(x)=\min\{f(x),g(x)\}$.
+
+(c) $2^X$ với quan hệ bao hàm: $\sup\{A,B\}=A\cup B$, $\inf\{A,B\}=A\cap B$.
+\end{vd}
+
+\section{Vành, nửa vành, đại số}
+
+\subsection{Vành}
+\begin{dn}
+Họ $\cR\subset 2^X$ là \textbf{vành} nếu $\emptyset\in\cR$, và $A,B\in\cR$ thì $A\cup B\in\cR$, $A\sm B\in\cR$.
+\end{dn}
+Vành đóng với giao, vì $A\cap B=A\sm(A\sm B)$, và đóng với hiệu đối xứng $A\triangle B=(A\sm B)\cup(B\sm A)$. Giao của một họ bất kỳ các vành là một vành: mỗi điều kiện đúng trong từng vành nên đúng trong giao. Do đó với $\cD\subset2^X$, \emph{vành sinh bởi $\cD$} là giao của mọi vành chứa $\cD$.
+
+\subsection{Nửa vành}
+\begin{dn}
+Họ $\cS\subset2^X$ là \textbf{nửa vành} nếu $\emptyset\in\cS$; $A,B\in\cS$ thì $A\cap B\in\cS$; và $A\sm B$ là hợp của hữu hạn tập thuộc $\cS$ đôi một rời nhau.
+\end{dn}
+
+\begin{vd}\label{vd:khoang}
+$\cS=\{[a,b): a\le b\}$ là nửa vành trên $\R$ (với $a=b$ ta được $\emptyset$). Giao hai khoảng là $[\max(a,c),\min(b,d))$, hoặc rỗng. Với $c<d$,
+\[
+[a,b)\sm[c,d)=[a,\min(b,c))\cup[\max(a,d),b),
+\]
+hai phần rời nhau (một khoảng có đầu trái không nhỏ hơn đầu phải được hiểu là rỗng).
+
+Họ $\cD$ gồm các \emph{hợp hữu hạn} $[a_1,b_1)\cup\dots\cup[a_n,b_n)$ là một vành: đóng với hợp là rõ; còn hiệu của hai phần tử là hợp theo $i$ của các tập $I_i\sm J_1\sm\dots\sm J_m$, mà mỗi lần bớt đi một khoảng $J_j$ ta lại được hợp hữu hạn khoảng. Gộp các khoảng chạm nhau, mọi $A\in\cD$ viết được thành hợp rời $\bigcup[a_i,b_i)$ với $b_i<a_{i+1}$.
+\end{vd}
+
+\subsection{Đại số, $\sigma$-vành, $\sigma$-đại số}
+\begin{dn}
+Vành chứa $X$ gọi là \textbf{đại số}. Vành đóng với hợp đếm được ($A_n\in\cR\Rightarrow\bigcup_{n\ge1}A_n\in\cR$) gọi là \textbf{$\sigma$-vành}. $\sigma$-vành chứa $X$ gọi là \textbf{$\sigma$-đại số}.
+\end{dn}
+Nói gọn: vành đóng với các phép toán hữu hạn, $\sigma$-vành đóng với các phép toán đếm được. Giao đếm được cũng nằm trong $\sigma$-vành, vì $\bigcap A_n=A_1\sm\bigcup(A_1\sm A_n)$.
+
+\begin{md}
+Vành $\cR$ đóng với hợp đếm được các tập \emph{đôi một rời nhau} thì là $\sigma$-vành.
+\end{md}
+\begin{proof}
+Cho $A_n\in\cR$ bất kỳ. Đặt $B_1=A_1$, $B_n=A_n\sm\bigcup_{i<n}A_i$. Khi đó $B_n\in\cR$, các $B_n$ rời nhau và $\bigcup B_n=\bigcup A_n$. Theo giả thiết, hợp này thuộc $\cR$.
+\end{proof}
+
+\begin{vd}
+Cho $\cR$ là vành trên $X$ và $Y\subset X$. Họ $\cR_Y=\{Y\cap A:A\in\cR\}$ là vành trên $Y$, vì $(Y\cap A)\cup(Y\cap B)=Y\cap(A\cup B)$ và $(Y\cap A)\sm(Y\cap B)=Y\cap(A\sm B)$.
+\end{vd}
+
+\begin{dn}
+Cho $\cD\subset2^X$. Giao của mọi $\sigma$-đại số chứa $\cD$ (họ này không rỗng vì có $2^X$) là một $\sigma$-đại số, gọi là \textbf{$\sigma$-đại số sinh bởi $\cD$}, ký hiệu $\sigma(\cD)$. Đó là $\sigma$-đại số nhỏ nhất chứa $\cD$. Tương tự có $\sigma$-vành sinh bởi $\cD$, ký hiệu $\sigma_r(\cD)$.
+\end{dn}
+
+\section{Lớp đơn điệu}
+\begin{dn}
+Họ $\cM\subset2^X$ là \textbf{lớp đơn điệu} nếu: $A_n\in\cM$, $A_n\uparrow$ thì $\bigcup A_n\in\cM$; và $A_n\in\cM$, $A_n\downarrow$ thì $\bigcap A_n\in\cM$.
+\end{dn}
+Mọi $\sigma$-vành là lớp đơn điệu. Giao các lớp đơn điệu là lớp đơn điệu, nên có lớp đơn điệu nhỏ nhất $\cM(\cD)$ chứa $\cD$.
+
+\begin{md}
+Vành đồng thời là lớp đơn điệu thì là $\sigma$-vành.
+\end{md}
+\begin{proof}
+Cho $A_n$ thuộc họ đó. Các tập $B_n=A_1\cup\dots\cup A_n$ thuộc họ (vành), $B_n\uparrow$, nên $\bigcup A_n=\bigcup B_n$ thuộc họ (đơn điệu).
+\end{proof}
+
+\begin{dl}[Lớp đơn điệu]
+Nếu $\cR$ là vành thì $\cM(\cR)=\sigma_r(\cR)$.
+\end{dl}
+\begin{proof}
+Viết $\cM=\cM(\cR)$. Vì $\sigma_r(\cR)$ là lớp đơn điệu chứa $\cR$ nên $\cM\subset\sigma_r(\cR)$. Để có chiều ngược lại, chỉ cần chứng minh $\cM$ là vành (rồi dùng mệnh đề trên). Với $A\subset X$ đặt
+\[
+\cM_A=\{B\subset X:\ A\sm B,\ B\sm A,\ A\cup B \text{ đều thuộc }\cM\}.
+\]
+$\cM_A$ là lớp đơn điệu: nếu $B_n\uparrow B$ thì $A\sm B_n\downarrow A\sm B$, $B_n\sm A\uparrow B\sm A$, $A\cup B_n\uparrow A\cup B$; trường hợp $B_n\downarrow B$ tương tự. Hơn nữa, do định nghĩa đối xứng, $B\in\cM_A\iff A\in\cM_B$.
+
+\emph{Bước 1.} $A\in\cR$: mọi $B\in\cR$ thuộc $\cM_A$, vậy $\cR\subset\cM_A$, suy ra $\cM\subset\cM_A$.
+
+\emph{Bước 2.} $A\in\cM$: với $B\in\cR$, bước 1 cho $A\in\cM_B$, tức $B\in\cM_A$. Vậy $\cR\subset\cM_A$, suy ra $\cM\subset\cM_A$.
+
+Do đó với mọi $A,B\in\cM$ ta có $A\sm B$, $A\cup B\in\cM$. Vậy $\cM$ là vành.
+\end{proof}
+Cách dùng: muốn chứng minh một tính chất đúng trên $\sigma_r(\cR)$, chỉ cần kiểm tra nó đúng trên $\cR$ và họ các tập có tính chất đó là lớp đơn điệu.
+
+\section{Độ đo}
+\begin{dn}
+Cho $\cR$ là vành. Hàm $\mu:\cR\to[0,+\infty]$ là \textbf{độ đo} nếu $\mu(\emptyset)=0$ và \textbf{$\sigma$-cộng tính}: $A_n\in\cR$ đôi một rời nhau, $\bigcup A_n\in\cR$ thì $\mu(\bigcup A_n)=\sum\mu(A_n)$.
+\end{dn}
+Cho $A_3=A_4=\dots=\emptyset$ được tính \textbf{cộng tính hữu hạn}: $A\cap B=\emptyset\Rightarrow\mu(A\cup B)=\mu(A)+\mu(B)$.
+
+\subsection{Các tính chất}
+\begin{md}\label{md:tc}
+Các tập dưới đây thuộc $\cR$.
+\begin{enumerate}[nosep]
+\item $A\subset B\Rightarrow\mu(A)\le\mu(B)$.
+\item $A\subset B$, $\mu(A)<\infty\Rightarrow\mu(B\sm A)=\mu(B)-\mu(A)$.
+\item $A\subset\bigcup A_n\Rightarrow\mu(A)\le\sum\mu(A_n)$ ($\sigma$-dưới cộng tính).
+\item $A_n$ rời nhau, $\bigcup A_n\subset A\Rightarrow\sum\mu(A_n)\le\mu(A)$.
+\end{enumerate}
+\end{md}
+\begin{proof}
+(1), (2): $B=A\cup(B\sm A)$ rời nhau nên $\mu(B)=\mu(A)+\mu(B\sm A)$.
+
+(3): Đặt $B_n=(A\cap A_n)\sm\bigcup_{i<n}(A\cap A_i)\in\cR$. Các $B_n$ rời nhau, $\bigcup B_n=A$, $B_n\subset A_n$. Vậy $\mu(A)=\sum\mu(B_n)\le\sum\mu(A_n)$.
+
+(4): Với mọi $N$: $\sum_{n\le N}\mu(A_n)=\mu(\bigcup_{n\le N}A_n)\le\mu(A)$. Cho $N\to\infty$.
+\end{proof}
+
+\subsection{Độ đo $\sigma$-hữu hạn}
+\begin{dn}
+$\mu$ \textbf{hữu hạn} nếu mọi giá trị của $\mu$ hữu hạn. $\mu$ \textbf{$\sigma$-hữu hạn} nếu có $X_n\in\cR$ với $\bigcup X_n=X$, $\mu(X_n)<\infty$.
+\end{dn}
+Ví dụ: độ dài trên $\R$ là $\sigma$-hữu hạn, lấy $X_n=[-n,n)$.
+
+\begin{md}
+Cho $\mu$ là độ đo $\sigma$-hữu hạn trên $\sigma$-đại số. Không tồn tại họ \emph{không đếm được} các tập đo được $A_\lambda$ ($\lambda\in I$) đôi một rời nhau với $\mu(A_\lambda)>0$.
+\end{md}
+\begin{proof}
+Giả sử có. Vì $\mu(A_\lambda)\le\sum_k\mu(A_\lambda\cap X_k)$ nên mỗi $\lambda$ có $k,n$ để $\mu(A_\lambda\cap X_k)\ge1/n$. Chỉ có đếm được cặp $(k,n)$, nên có một cặp ứng với vô hạn $\lambda_1,\lambda_2,\dots$ Khi đó $\infty=\sum_i\frac1n\le\sum_i\mu(A_{\lambda_i}\cap X_k)\le\mu(X_k)<\infty$, vô lý.
+\end{proof}
+
+\subsection{Tính liên tục}
+\begin{dl}\label{dl:lt}
+Cho độ đo $\mu$ trên vành $\cR$, các tập đều thuộc $\cR$.
+\begin{enumerate}[nosep]
+\item $A_n\uparrow A\Rightarrow\mu(A_n)\to\mu(A)$.
+\item $A_n\downarrow A$, $\mu(A_1)<\infty\Rightarrow\mu(A_n)\to\mu(A)$.
+\end{enumerate}
+\end{dl}
+\begin{proof}
+(1) Đặt $A_0=\emptyset$, $B_i=A_i\sm A_{i-1}$. Các $B_i$ rời nhau, $\bigcup_{i\le n}B_i=A_n$, $\bigcup B_i=A$. Vậy $\mu(A)=\lim_n\sum_{i\le n}\mu(B_i)=\lim_n\mu(A_n)$.
+
+(2) $A_1\sm A_n\uparrow A_1\sm A$. Theo (1) và Mệnh đề~\ref{md:tc}(2): $\mu(A_1)-\mu(A_n)\to\mu(A_1)-\mu(A)$.
+\end{proof}
+Giả thiết $\mu(A_1)<\infty$ không bỏ được: với độ đo đếm trên $\N$ và $A_n=\{n,n+1,\dots\}$ thì $A_n\downarrow\emptyset$ nhưng $\mu(A_n)=\infty$.
+
+\begin{md}\label{md:nguoc}
+Nếu $\mu\ge0$ hữu hạn, cộng tính hữu hạn trên vành $\cR$ và $\mu(A_n)\to0$ mỗi khi $A_n\downarrow\emptyset$, thì $\mu$ là độ đo.
+\end{md}
+\begin{proof}
+Cho $A_i$ rời nhau, $A=\bigcup A_i\in\cR$. Đặt $C_n=A\sm\bigcup_{i\le n}A_i\downarrow\emptyset$. Ta có $\mu(A)=\sum_{i\le n}\mu(A_i)+\mu(C_n)$. Cho $n\to\infty$.
+\end{proof}
+
+\subsection{Tổng và giới hạn của các độ đo}
+Nếu $\mu_1,\mu_2$ là độ đo trên $\cR$ thì $\mu_1+\mu_2$ là độ đo (cộng hai đẳng thức chuỗi số không âm).
+
+Giả sử $\mu(A)=\lim\mu_n(A)$ tồn tại với mọi $A$. Nói chung $\mu$ \emph{không} là độ đo: trên $\N$, lấy $\mu_n(A)$ là số phần tử của $A\cap\{n,n+1,\dots\}$; khi đó $\mu(A)=0$ nếu $A$ hữu hạn, $\mu(A)=\infty$ nếu $A$ vô hạn, nên $\mu(\{k\})=0$ mà $\mu(\N)=\infty$.
+
+Nếu thêm $\mu_n(A)$ tăng theo $n$ thì $\mu$ là độ đo. Thật vậy, cho $A_i$ rời nhau, $A=\bigcup A_i$. Với mọi $N$: $\sum_{i\le N}\mu(A_i)=\lim_n\sum_{i\le N}\mu_n(A_i)\le\lim_n\mu_n(A)=\mu(A)$. Ngược lại $\mu_n(A)=\sum_i\mu_n(A_i)\le\sum_i\mu(A_i)$, cho $n\to\infty$.
+
+\section{Độ đo ngoài. Định lý Carathéodory}
+\begin{dn}
+$\mu^*:2^X\to[0,+\infty]$ là \textbf{độ đo ngoài} nếu $\mu^*(\emptyset)=0$; $A\subset B\Rightarrow\mu^*(A)\le\mu^*(B)$; và $\mu^*(\bigcup A_i)\le\sum\mu^*(A_i)$.
+\end{dn}
+\begin{dn}
+$A$ là \textbf{$\mu^*$-đo được} nếu với mọi $M\subset X$:
+\[
+\mu^*(M)=\mu^*(M\cap A)+\mu^*(M\cap A^c).
+\]
+Họ các tập $\mu^*$-đo được ký hiệu $\cA^*$.
+\end{dn}
+Do tính dưới cộng tính, luôn có $\le$; vậy chỉ cần kiểm tra $\mu^*(M)\ge\mu^*(M\cap A)+\mu^*(M\cap A^c)$.
+
+\begin{dl}[Carathéodory]
+$\cA^*$ là $\sigma$-đại số và $\mu^*$ thu hẹp trên $\cA^*$ là một độ đo.
+\end{dl}
+\begin{proof}
+\emph{(a)} $\emptyset,X\in\cA^*$; $A\in\cA^*\Rightarrow A^c\in\cA^*$ vì điều kiện đối xứng theo $A,A^c$.
+
+\emph{(b)} $A,B\in\cA^*\Rightarrow A\cup B\in\cA^*$: dùng điều kiện với $A$, rồi với $B$ cho tập $M\cap A^c$:
+\[
+\mu^*(M)=\mu^*(M\cap A)+\mu^*(M\cap A^c\cap B)+\mu^*(M\cap A^c\cap B^c)
+\]
+\[
+\ge\mu^*\bigl(M\cap(A\cup B)\bigr)+\mu^*\bigl(M\cap(A\cup B)^c\bigr),
+\]
+vì $M\cap(A\cup B)=(M\cap A)\cup(M\cap A^c\cap B)$. Vậy $\cA^*$ là đại số.
+
+\emph{(c)} Cho $A_i\in\cA^*$ rời nhau, $B_n=\bigcup_{i\le n}A_i$, $A=\bigcup A_i$. Dùng điều kiện của $A_n$ cho tập $M\cap B_n$: $\mu^*(M\cap B_n)=\mu^*(M\cap A_n)+\mu^*(M\cap B_{n-1})$. Quy nạp: $\mu^*(M\cap B_n)=\sum_{i\le n}\mu^*(M\cap A_i)$. Do đó
+\[
+\mu^*(M)=\mu^*(M\cap B_n)+\mu^*(M\cap B_n^c)\ge\sum_{i\le n}\mu^*(M\cap A_i)+\mu^*(M\cap A^c).
+\]
+Cho $n\to\infty$:
+\[
+\mu^*(M)\ge\sum_{i}\mu^*(M\cap A_i)+\mu^*(M\cap A^c)\ge\mu^*(M\cap A)+\mu^*(M\cap A^c).
+\]
+Vậy $A\in\cA^*$. Đại số đóng với hợp đếm được rời nhau là $\sigma$-đại số. Lấy $M=A$ ở dòng cuối được $\mu^*(A)\ge\sum\mu^*(A_i)$; kết hợp với tính dưới cộng tính được đẳng thức.
+\end{proof}
+
+\begin{vd}
+$\mu^*(\emptyset)=0$, $\mu^*(A)=1$ nếu $A\ne\emptyset$, là độ đo ngoài. Nếu $A\ne\emptyset,X$, lấy $a\in A$, $b\notin A$, $M=\{a,b\}$: $\mu^*(M)=1$ nhưng $\mu^*(M\cap A)+\mu^*(M\cap A^c)=2$. Vậy $\cA^*=\{\emptyset,X\}$.
+\end{vd}
+
+\section{Mở rộng độ đo}
+Cho $\mu$ là độ đo trên vành $\cD$. Giả sử $\cD$ là \textbf{lớp phủ}: mọi $A\subset X$ được phủ bởi đếm được tập của $\cD$. Đặt
+\[
+\mu^*(A)=\inf\Bigl\{\sum_n\mu(A_n):\ A_n\in\cD,\ A\subset\bigcup_nA_n\Bigr\}.
+\]
+\begin{dl}
+$\mu^*$ là độ đo ngoài; $\mu^*=\mu$ trên $\cD$; $\cD\subset\cA^*$. Do đó $\bar\mu=\mu^*|_{\cA^*}$ là độ đo trên $\cA^*\supset\sigma(\cD)$ mở rộng $\mu$, gọi là \textbf{mở rộng Carathéodory} của $\mu$.
+\end{dl}
+\begin{proof}
+\emph{Độ đo ngoài.} $\mu^*(\emptyset)=0$ và tính đơn điệu là rõ. Xét $A_n\subset X$; nếu $\sum\mu^*(A_n)=\infty$ thì xong. Cho $\varepsilon>0$, chọn $A_{ni}\in\cD$ phủ $A_n$ với $\sum_i\mu(A_{ni})\le\mu^*(A_n)+\varepsilon/2^n$. Họ đếm được $(A_{ni})_{n,i}$ phủ $\bigcup A_n$, nên
+\[
+\mu^*\Bigl(\bigcup A_n\Bigr)\le\sum_n\sum_i\mu(A_{ni})\le\sum_n\mu^*(A_n)+\varepsilon .
+\]
+
+\emph{$\mu^*=\mu$ trên $\cD$.} Với $A\in\cD$, phủ $A,\emptyset,\emptyset,\dots$ cho $\mu^*(A)\le\mu(A)$. Với mọi phủ $(A_n)$, Mệnh đề~\ref{md:tc}(3) cho $\mu(A)\le\sum\mu(A_n)$.
+
+\emph{$\cD\subset\cA^*$.} Cho $A\in\cD$, $M$ với $\mu^*(M)<\infty$, và phủ $(A_n)$ của $M$ với $\sum\mu(A_n)\le\mu^*(M)+\varepsilon$. Khi đó
+\[
+\mu^*(M)+\varepsilon\ge\sum\mu(A_n\cap A)+\sum\mu(A_n\sm A)\ge\mu^*(M\cap A)+\mu^*(M\sm A).
+\]
+Trường hợp $\mu^*(M)=\infty$ là hiển nhiên.
+\end{proof}
+
+\begin{dl}[Duy nhất]\label{dl:dn}
+Nếu $\mu$ $\sigma$-hữu hạn trên $\cD$ thì chỉ có một độ đo trên $\sigma(\cD)$ trùng $\mu$ trên $\cD$.
+\end{dl}
+\begin{proof}
+Cho $\nu_1,\nu_2$ là hai độ đo như vậy, $D_k\in\cD$, $D_k\uparrow X$, $\mu(D_k)<\infty$. Họ $\{E\in\sigma(\cD):\nu_1(E\cap D_k)=\nu_2(E\cap D_k)\}$ chứa $\cD$ và là lớp đơn điệu (Định lý~\ref{dl:lt}, các giá trị hữu hạn). Vậy nó chứa $\sigma_r(\cD)$, mà $\sigma_r(\cD)$ chứa $X=\bigcup D_k$ nên bằng $\sigma(\cD)$. Cho $k\to\infty$ được $\nu_1(E)=\nu_2(E)$.
+\end{proof}
+
+\begin{dl}[Xấp xỉ]
+Cho $C\in\sigma(\cD)$ với $\bar\mu(C)<\infty$. Có $A_n\in\cD$ sao cho $\bar\mu(C\triangle A_n)\to0$; do đó $\mu(A_n)\to\bar\mu(C)$.
+\end{dl}
+\begin{proof}
+Cho $\varepsilon>0$, chọn $B_i\in\cD$ phủ $C$ với $\sum\mu(B_i)<\bar\mu(C)+\varepsilon$, đặt $B=\bigcup B_i$. Thì $\bar\mu(B\sm C)<\varepsilon$. Theo tính liên tục, có $N$ để $A=\bigcup_{i\le N}B_i\in\cD$ thỏa $\bar\mu(B\sm A)<\varepsilon$. Vì $C\triangle A\subset(B\sm A)\cup(B\sm C)$ nên $\bar\mu(C\triangle A)<2\varepsilon$. Cuối cùng $|\mu(A)-\bar\mu(C)|\le\bar\mu(C\triangle A)$.
+\end{proof}
+
+\section{Độ đo đủ}
+\begin{dn}
+Độ đo $\mu$ trên $\sigma$-đại số $\cA$ là \textbf{đủ} nếu: $N\in\cA$, $\mu(N)=0$, $E\subset N$ thì $E\in\cA$.
+\end{dn}
+\begin{vd}
+$X=[0,1]$, $\cA=\{\emptyset,[0,\frac12],(\frac12,1],X\}$, $\mu([0,\frac12])=0$, $\mu((\frac12,1])=1$. Độ đo này không đủ: $[0,\frac14]\subset[0,\frac12]$ nhưng $[0,\frac14]\notin\cA$.
+\end{vd}
+\begin{dl}
+$\bar\mu$ trên $\cA^*$ là độ đo đủ.
+\end{dl}
+\begin{proof}
+Chỉ cần chứng minh $\mu^*(N)=0\Rightarrow N\in\cA^*$: với mọi $M$, $\mu^*(M\cap N)+\mu^*(M\cap N^c)\le0+\mu^*(M)$. Tập con của tập có độ đo ngoài $0$ cũng có độ đo ngoài $0$.
+\end{proof}
+\begin{dl}[Cấu trúc của tập đo được]
+Cho $\mu$ $\sigma$-hữu hạn và $A\in\cA^*$. Có $B\in\sigma(\cD)$, $B\supset A$ với $\bar\mu(B\sm A)=0$; và có $C\in\sigma(\cD)$, $C\subset A$ với $\bar\mu(A\sm C)=0$. Như vậy $A=C\cup N$ với $\bar\mu(N)=0$.
+\end{dl}
+\begin{proof}
+Viết $X=\bigcup D_k$ rời nhau, $D_k\in\cD$, $\mu(D_k)<\infty$, và $A_k=A\cap D_k$. Với mỗi $m$, dùng định nghĩa $\mu^*$ chọn $G_{km}\in\sigma(\cD)$ chứa $A_k$ với $\bar\mu(G_{km})\le\bar\mu(A_k)+2^{-k}/m$. Đặt $G_m=\bigcup_kG_{km}$. Khi đó $\bar\mu(G_m\sm A)\le\sum_k\bar\mu(G_{km}\sm A_k)\le1/m$. Lấy $B=\bigcap G_m$. Áp dụng kết quả này cho $A^c$ được $B'\supset A^c$; đặt $C=X\sm B'$.
+\end{proof}
+Chú ý: $\sigma(\cD)$ nói chung chưa đủ; muốn đủ phải lấy $\cA^*$.
+
+\section{Độ đo trên không gian metric}
+\begin{dn}
+$\rho:X\times X\to[0,\infty)$ là \textbf{metric} nếu $\rho(x,y)=0\iff x=y$; $\rho(x,y)=\rho(y,x)$; $\rho(x,y)\le\rho(x,z)+\rho(z,y)$.
+\end{dn}
+Hình cầu mở $B(x,r)=\{y:\rho(x,y)<r\}$. Điểm $x_0\in A$ là \emph{điểm trong} nếu có $r>0$ để $B(x_0,r)\subset A$. $A$ \textbf{mở} nếu mọi điểm của $A$ là điểm trong; $A$ \textbf{đóng} nếu $X\sm A$ mở.
+
+$B(x_0,r)$ mở: với $y\in B(x_0,r)$, hình cầu $B(y,r-\rho(x_0,y))$ nằm trong $B(x_0,r)$. Nếu $A,B$ mở thì $A\cap B$ mở: lấy bán kính nhỏ hơn trong hai bán kính. Trên $\R$: $(a,b)$ mở, $[a,b]$ đóng, $[a,b)$ không mở cũng không đóng.
+
+\begin{dn}
+\textbf{$\sigma$-đại số Borel} $\cB(X)$ là $\sigma$-đại số sinh bởi họ các tập mở.
+\end{dn}
+
+\begin{dl}[Xấp xỉ bằng tập đóng và mở]
+Cho $\mu$ là độ đo \textbf{hữu hạn} trên $\cB(X)$. Với mọi $A\in\cB(X)$, $\varepsilon>0$ có $F$ đóng, $O$ mở, $F\subset A\subset O$, $\mu(O\sm F)<\varepsilon$.
+\end{dl}
+\begin{proof}
+Gọi $\cB_0$ là họ các tập có tính chất trên.
+
+\emph{$\cB_0$ chứa mọi tập đóng $F$.} Đặt $\rho(x,F)=\inf\{\rho(x,y):y\in F\}$; hàm này liên tục, nên $O_i=\{x:\rho(x,F)<1/i\}$ mở. Vì $F$ đóng nên $\bigcap O_i=F$. Vậy $\mu(O_i\sm F)\to0$.
+
+\emph{Đóng với phần bù.} $F\subset A\subset O$ cho $O^c\subset A^c\subset F^c$ và $F^c\sm O^c=O\sm F$.
+
+\emph{Đóng với hợp đếm được.} Cho $A_n\in\cB_0$, chọn $F_n\subset A_n\subset O_n$ với $\mu(O_n\sm F_n)<\varepsilon/2^{n+1}$. Đặt $O=\bigcup O_n$ (mở). Ta có $\mu(O\sm\bigcup F_n)<\varepsilon/2$. Chọn $N$ để $F=\bigcup_{n\le N}F_n$ (đóng) thỏa $\mu(\bigcup F_n\sm F)<\varepsilon/2$. Thì $\mu(O\sm F)<\varepsilon$.
+
+Vậy $\cB_0$ là $\sigma$-đại số chứa mọi tập đóng, do đó chứa $\cB(X)$.
+\end{proof}
+
+\section{Độ đo Lebesgue--Stieltjes và độ đo Lebesgue}
+\subsection{Từ độ đo đến hàm phân phối}
+Cho $\mu$ là độ đo trên $\cB(\R)$, hữu hạn trên mọi khoảng bị chặn. Cố định $a$, đặt $F(x)=\mu([a,x))$ nếu $x\ge a$, $F(x)=-\mu([x,a))$ nếu $x<a$. Khi đó $\mu([c,d))=F(d)-F(c)$ với $c\le d$, nên $F$ \textbf{không giảm}. $F$ \textbf{liên tục trái}: nếu $x_n\uparrow x$, $x_n<x$ thì $[c,x_n)\uparrow[c,x)$, nên $F(x_n)\to F(x)$.
+
+\subsection{Từ hàm phân phối đến độ đo}
+Cho $F$ không giảm, liên tục trái trên $\R$. Trên vành $\cD$ (Ví dụ~\ref{vd:khoang}), với $A=\bigcup_{i\le n}[a_i,b_i)$ rời nhau đặt
+\[
+\mu(A)=\sum_{i\le n}\bigl(F(b_i)-F(a_i)\bigr)\ge0.
+\]
+\begin{dl}
+$\mu$ là độ đo trên $\cD$.
+\end{dl}
+\begin{proof}
+\emph{Định nghĩa đúng và cộng tính hữu hạn.} Nếu $[a,b)$ được chia thành hữu hạn khoảng rời nhau, xếp theo thứ tự thì đầu phải của khoảng trước là đầu trái của khoảng sau, nên tổng các hiệu $F$ rút gọn còn $F(b)-F(a)$. Với hai cách biểu diễn của $A$, chia tiếp theo các giao của chúng ta được cùng một tổng. Từ đó có cộng tính hữu hạn và đơn điệu.
+
+\emph{$\sigma$-cộng tính.} Chỉ cần xét $[a,b)=\bigcup I_n$, $I_n=[a_n,b_n)$ rời nhau. Do đơn điệu, $\sum_{n\le N}\mu(I_n)\le\mu([a,b))$. Chiều ngược: cho $\varepsilon>0$. Do liên tục trái, chọn $b'\in(a,b)$ với $F(b)-F(b')<\varepsilon$, và $a_n'<a_n$ với $F(a_n)-F(a_n')<\varepsilon/2^n$. Đoạn compact $[a,b']$ được phủ bởi các khoảng mở $(a_n',b_n)$, nên được phủ bởi hữu hạn khoảng $n\le N$. Vậy
+\[
+F(b')-F(a)\le\sum_{n\le N}\bigl(F(b_n)-F(a_n')\bigr)\le\sum_n\mu(I_n)+\varepsilon,
+\]
+suy ra $\mu([a,b))\le\sum\mu(I_n)+2\varepsilon$.
+\end{proof}
+Mỗi tập mở trong $\R$ là hợp đếm được các khoảng $[a,b)$, và $[a,b)=\bigcap_n(a-\frac1n,b)$, nên $\sigma(\cD)=\cB(\R)$. Mở rộng Carathéodory cho độ đo $\mu_F$ trên $\cA^*\supset\cB(\R)$, gọi là \textbf{độ đo Lebesgue--Stieltjes}. Trên $\cB(\R)$ nó duy nhất vì $\mu$ $\sigma$-hữu hạn.
+
+\textbf{Độ đo của một điểm.} $\{c\}=\bigcap_n[c,c+\frac1n)$, nên
+\[
+\mu_F(\{c\})=\lim_n\bigl(F(c+\tfrac1n)-F(c)\bigr)=F(c^+)-F(c),
+\]
+đúng bằng \emph{bước nhảy} của $F$ tại $c$. Nếu $F$ liên tục thì mọi điểm có độ đo $0$. Nếu $F$ là hằng trên $[a,b)$ thì $\mu_F([a,b))=0$.
+
+\subsection{Độ đo Lebesgue}
+Với $F(x)=x$ ta được \textbf{độ đo Lebesgue} $\lambda$: $\lambda([a,b))=b-a$.
+\begin{dl}
+Với $A\in\cB(\R)$, $x\in\R$, $\alpha>0$: $\lambda(A+x)=\lambda(A)$, $\lambda(\alpha A)=\alpha\lambda(A)$. Độ đo trên $\cB(\R)$ bất biến tịnh tiến với $\lambda([0,1])=1$ là duy nhất.
+\end{dl}
+\begin{proof}
+$A\mapsto\lambda(A+x)$ và $A\mapsto\lambda(\alpha A)/\alpha$ là các độ đo trên $\cB(\R)$ trùng $\lambda$ trên $\cD$; dùng Định lý~\ref{dl:dn}.
+
+\emph{Duy nhất.} Cho $\lambda_1$ bất biến tịnh tiến, $\lambda_1([0,1])=1$. Mọi điểm có cùng độ đo, mà $[0,1]$ chứa vô hạn điểm, nên $\lambda_1(\{x\})=0$. Do đó $\lambda_1([0,1))=1$. Chia $[0,1)=\bigcup_{i=0}^{n-1}[\frac in,\frac{i+1}n)$ thành $n$ khoảng là tịnh tiến của nhau: $\lambda_1([0,\frac1n))=\frac1n$. Suy ra $\lambda_1([0,q))=q$ với $q\in\Q_+$, rồi do đơn điệu $\lambda_1([0,r))=r$ với mọi $r\ge0$. Vậy $\lambda_1=\lambda$ trên $\cD$, do đó trên $\cB(\R)$.
+\end{proof}
+
+\subsection{Trên $\R^d$}
+Trên $\R^d$, độ đo Lebesgue cho hình hộp $\prod[a_i,b_i)$ thể tích $\prod(b_i-a_i)$. Nó bất biến tịnh tiến, $\lambda(\alpha A)=\alpha^d\lambda(A)$ với $\alpha>0$, và là độ đo bất biến tịnh tiến duy nhất trên $\cB(\R^d)$ có $\lambda([0,1]^d)=1$.
+
+Với $d=2$, $\alpha=(a_1,b_1)\le\beta=(a_2,b_2)$, độ đo sinh bởi $F(x,y)$ cho hình chữ nhật $[a_1,a_2)\times[b_1,b_2)$ giá trị
+\[
+\Delta_{\alpha\beta}F=F(a_2,b_2)-F(a_1,b_2)-F(a_2,b_1)+F(a_1,b_1).
+\]
+Điều kiện trên $F$: liên tục trái và $\Delta_{\alpha\beta}F\ge0$ với mọi $\alpha\le\beta$. Với $F(x,y)=xy$ ta được diện tích.
+
+\subsection{Có tập không là tập Borel}
+Trên $[0,1)$ đặt $x\sim y$ nếu $x-y\in\Q$. Dùng tiên đề chọn, lấy $V$ gồm đúng một phần tử của mỗi lớp. Với $q\in\Q\cap[0,1)$, gọi $V_q$ là tịnh tiến của $V$ đi $q$ theo modulo $1$. Các $V_q$ rời nhau và hợp thành $[0,1)$. Nếu $V\in\cA^*$ thì $\lambda(V_q)=\lambda(V)$, và $1=\sum_q\lambda(V)$, vô lý (tổng bằng $0$ hoặc $\infty$). Vậy $V$ không đo được Lebesgue, nên không là tập Borel.
+
+\section{Độ đo dấu}
+\begin{dn}
+\textbf{Độ đo dấu} trên $(X,\cA)$ là $\nu:\cA\to(-\infty,+\infty]$ với $\nu(\emptyset)=0$ và $\sigma$-cộng tính.
+\end{dn}
+Tập $P\in\cA$ là \emph{tập dương} nếu $\nu(E)\ge0$ với mọi $E\subset P$, $E\in\cA$; \emph{tập âm} định nghĩa với $\nu(E)\le0$.
+
+\begin{dl}[Phân tích Hahn]
+Có tập dương $P$ và tập âm $N$ rời nhau với $X=P\cup N$.
+\end{dl}
+\begin{proof}
+\emph{Bổ đề: nếu $\nu(E)<0$ thì $E$ chứa tập âm $N'$ với $\nu(N')\le\nu(E)$.} Chọn lần lượt $B_n\subset E\sm\bigcup_{i<n}B_i$ với $\nu(B_n)\ge\min(\delta_n/2,1)$, trong đó $\delta_n=\sup\{\nu(B):B\subset E\sm\bigcup_{i<n}B_i\}\ge0$. Đặt $N'=E\sm\bigcup B_n$. Vì $\nu(E)=\nu(N')+\sum\nu(B_n)$ với $\nu(B_n)\ge0$ nên $\nu(N')\le\nu(E)$. Vì $\nu(N')>-\infty$ và $\nu(E)<0$ nên $\sum\nu(B_n)<\infty$, do đó $\delta_n\to0$. Mọi $B\subset N'$ có $\nu(B)\le\delta_n$, vậy $\nu(B)\le0$.
+
+Đặt $s=\inf\{\nu(N):N \text{ là tập âm}\}$. Lấy các tập âm $N_k$ với $\nu(N_k)\to s$, $N=\bigcup N_k$. $N$ là tập âm và $\nu(N)=s>-\infty$. Đặt $P=X\sm N$. Nếu có $E\subset P$ với $\nu(E)<0$ thì theo bổ đề có tập âm $N'\subset E$ với $\nu(N')<0$; khi đó $\nu(N\cup N')<s$, vô lý.
+\end{proof}
+\begin{dl}[Khai triển Jordan]
+$\nu^+(A)=\nu(A\cap P)$ và $\nu^-(A)=-\nu(A\cap N)$ là các độ đo, $\nu^-$ hữu hạn, và $\nu=\nu^+-\nu^-$.
+\end{dl}
+Đây là dạng tương tự của $f=f^+-f^-$ với $f^+=\max(f,0)$, $f^-=\max(-f,0)$.
+
+\section{Liên tục tuyệt đối và kỳ dị}
+Cho hai độ đo $\mu,\nu$ trên $\sigma$-đại số $\cA$.
+\begin{dn}
+$\nu$ \textbf{liên tục tuyệt đối} đối với $\mu$, viết $\nu\ll\mu$, nếu $\mu(A)=0\Rightarrow\nu(A)=0$. $\mu,\nu$ \textbf{kỳ dị} (vuông góc), viết $\mu\perp\nu$, nếu có $D\in\cA$ với $\mu(D)=\nu(D^c)=0$.
+\end{dn}
+\begin{dl}
+Cho $\nu$ \textbf{hữu hạn}. $\nu\ll\mu\iff\forall\varepsilon>0,\ \exists\delta>0:\ \mu(A)<\delta\Rightarrow\nu(A)<\varepsilon$.
+\end{dl}
+\begin{proof}
+($\Leftarrow$) Nếu $\mu(A)=0$ thì $\mu(A)<\delta$ với mọi $\delta$, nên $\nu(A)<\varepsilon$ với mọi $\varepsilon$.
+
+($\Rightarrow$) Giả sử sai: có $\varepsilon_0>0$ và $A_k$ với $\mu(A_k)<2^{-k}$, $\nu(A_k)\ge\varepsilon_0$. Đặt $A=\limsup A_k=\bigcap_{n\ge1}\bigcup_{k\ge n}A_k$. Ta có $\mu(A)\le\sum_{k\ge n}2^{-k}=2^{1-n}$ với mọi $n$, nên $\mu(A)=0$. Nhưng $\nu$ hữu hạn nên $\nu(A)=\lim_n\nu(\bigcup_{k\ge n}A_k)\ge\varepsilon_0$. Mâu thuẫn với $\nu\ll\mu$.
+\end{proof}
+Cần $\nu$ hữu hạn: trên $\N$, lấy $\mu(\{k\})=2^{-k}$, $\nu$ là độ đo đếm. Khi đó $\nu\ll\mu$, nhưng $\mu(\{k\})\to0$ còn $\nu(\{k\})=1$.
+
+\begin{dl}[Khai triển Lebesgue]
+Nếu $\nu$ $\sigma$-hữu hạn thì $\nu=\nu_c+\nu_s$ với $\nu_c\ll\mu$, $\nu_s\perp\mu$.
+\end{dl}
+\begin{proof}
+Trước hết $\nu$ hữu hạn. Đặt $s=\sup\{\nu(E):\mu(E)=0\}$, lấy $E_n$ với $\mu(E_n)=0$, $\nu(E_n)\to s$, và $D=\bigcup E_n$. Thì $\mu(D)=0$, $\nu(D)=s$. Đặt $\nu_s(A)=\nu(A\cap D)$, $\nu_c(A)=\nu(A\sm D)$. Rõ ràng $\nu_s\perp\mu$. Nếu $\mu(A)=0$ thì $\mu(D\cup A)=0$, nên $s+\nu(A\sm D)\le s$, tức $\nu_c(A)=0$.
+
+Trường hợp $\sigma$-hữu hạn: chia $X$ thành các $X_k$ rời nhau có $\nu(X_k)<\infty$, làm trên từng $X_k$ được $D_k$, rồi lấy $D=\bigcup D_k$.
+\end{proof}
+
+\part*{Chương 2. Hàm đo được}
+\addcontentsline{toc}{part}{Chương 2. Hàm đo được}
+\setcounter{section}{0}
+\renewcommand{\thesection}{2.\arabic{section}}
+\renewcommand{\theHsection}{C2.\arabic{section}}
+
+\section{Ánh xạ đo được}
+Cho hai không gian đo được $(X,\cA)$, $(Y,\cY)$ (tập cùng một $\sigma$-đại số trên nó).
+\begin{dn}
+$f:X\to Y$ \textbf{đo được} nếu $f^{-1}(B)=\{x:f(x)\in B\}\in\cA$ với mọi $B\in\cY$. Khi $Y=\R$, $\cY=\cB(\R)$, ta gọi $f$ là \textbf{hàm đo được}.
+\end{dn}
+\textbf{Tính chất của nghịch ảnh.} $f^{-1}(\bigcup B_i)=\bigcup f^{-1}(B_i)$, $f^{-1}(\bigcap B_i)=\bigcap f^{-1}(B_i)$, $f^{-1}(Y\sm B)=X\sm f^{-1}(B)$. Chẳng hạn: $x\in f^{-1}(\bigcup B_i)\iff f(x)\in\bigcup B_i\iff\exists i:f(x)\in B_i\iff x\in\bigcup f^{-1}(B_i)$.
+
+\begin{dl}
+Với $\cD\subset2^Y$: $f^{-1}(\sigma(\cD))=\sigma(f^{-1}(\cD))$.
+\end{dl}
+\begin{proof}
+Vế trái là $\sigma$-đại số chứa $f^{-1}(\cD)$ nên chứa vế phải. Họ $\{B\subset Y:f^{-1}(B)\in\sigma(f^{-1}(\cD))\}$ là $\sigma$-đại số chứa $\cD$ nên chứa $\sigma(\cD)$; đó là chiều ngược lại.
+\end{proof}
+\textbf{Hệ quả.} Nếu $\cY=\sigma(\cD)$ thì chỉ cần kiểm tra $f^{-1}(B)\in\cA$ với $B\in\cD$.
+
+\textbf{Hợp của hai ánh xạ đo được là đo được}, vì $(g\circ f)^{-1}(C)=f^{-1}(g^{-1}(C))$. Ánh xạ liên tục giữa hai không gian metric là đo được Borel, vì nghịch ảnh của tập mở là tập mở.
+
+\textbf{Tiêu chuẩn cho hàm thực.} $\cB(\R)$ sinh bởi mỗi họ: $\{(-\infty,a)\}$, $\{(-\infty,a]\}$, $\{[a,\infty)\}$, $\{[a,b)\}$, $\{(a,b)\}$. Vậy các mệnh đề sau tương đương: $f$ đo được; $\{f\le a\}\in\cA$ mọi $a\in\R$; $\{f<a\}\in\cA$ mọi $a\in\R$; $f^{-1}([a,b))\in\cA$ mọi $a<b$.
+
+\section{Các phép toán trên hàm đo được}
+Cho $f,g$ đo được.
+
+(a) Các tập $\{f<g\}$, $\{f\le g\}$, $\{f=g\}$ đo được, vì $\{f<g\}=\bigcup_{q\in\Q}\bigl(\{f<q\}\cap\{q<g\}\bigr)$, $\{f\le g\}=X\sm\{g<f\}$, $\{f=g\}=\{f\le g\}\sm\{f<g\}$.
+
+(b) $f+g$, $fg$ đo được. Ánh xạ $h=(f,g):X\to\R^2$ đo được, vì $h^{-1}(U\times V)=f^{-1}(U)\cap g^{-1}(V)$ và các hình chữ nhật mở sinh ra $\cB(\R^2)$. Hàm $\varphi(x,y)=x+y$ (hoặc $xy$) liên tục nên đo được Borel. Vậy $\varphi\circ h$ đo được.
+
+(c) $\max(f,g)=\frac12(f+g+|f-g|)$, $\min(f,g)=\frac12(f+g-|f-g|)$, $f^+=\max(f,0)$, $f^-=\max(-f,0)$, $|f|$ đều đo được.
+
+\section{Giới hạn của các hàm đo được}
+Ở đây hàm được phép nhận giá trị trong $\Rb=[-\infty,\infty]$; $f$ đo được nếu $\{f\le a\}\in\cA$ mọi $a\in\R$.
+\begin{dl}
+Cho $f_n$ đo được. Khi đó $\sup f_n$, $\inf f_n$, $\limsup f_n$, $\liminf f_n$ đo được.
+\end{dl}
+\begin{proof}
+$\{\sup f_n\le a\}=\bigcap_n\{f_n\le a\}$; $\inf f_n=-\sup(-f_n)$. Ngoài ra
+\[
+\limsup f_n=\lim_n\sup_{k\ge n}f_k=\inf_n\sup_{k\ge n}f_k,\qquad\liminf f_n=\sup_n\inf_{k\ge n}f_k .
+\]
+(Dãy giảm có giới hạn bằng infimum.)
+\end{proof}
+Tập các $x$ mà $\lim f_n(x)$ tồn tại và hữu hạn là $\{\limsup f_n=\liminf f_n\}\cap\{-\infty<\limsup f_n<\infty\}$, nên đo được. Nếu $f_n\to f$ tại mọi điểm thì $f$ đo được.
+
+\textbf{Viết tập hội tụ bằng phép toán trên tập} (với $f_n,f$ hữu hạn). $f_n(x)\to f(x)$ nghĩa là: $\forall N$, $\exists n$, $\forall m>n$: $|f_m(x)-f(x)|<\frac1N$. Do đó
+\[
+\{f_n\to f\}=\bigcap_N\bigcup_n\bigcap_{m>n}\Bigl\{|f_m-f|<\tfrac1N\Bigr\},\qquad
+\{f_n\not\to f\}=\bigcup_N\bigcap_n\bigcup_{m>n}\Bigl\{|f_m-f|\ge\tfrac1N\Bigr\}.
+\]
+
+\section{Hầu khắp nơi. Cận cốt yếu}
+Từ đây $(X,\cA,\mu)$ là không gian độ đo.
+\begin{dn}
+Tính chất $P$ đúng \textbf{hầu khắp nơi} (h.k.n.) nếu có $N\in\cA$, $\mu(N)=0$, sao cho $P(x)$ đúng với mọi $x\notin N$.
+\end{dn}
+\begin{dn}
+Số $c$ là cận trên h.k.n. của $f$ nếu $\mu(\{f>c\})=0$. \textbf{Cận trên cốt yếu} là cận trên h.k.n. nhỏ nhất: $\esssup f=\inf\{c:\mu(f>c)=0\}$. Tương tự $\essinf f=\sup\{c:\mu(f<c)=0\}$.
+\end{dn}
+Khi $C=\esssup f$ hữu hạn, $C$ được đặc trưng bởi: $\mu(f>C)=0$, và $\mu(f>C-\varepsilon)>0$ với mọi $\varepsilon>0$. Giá trị $C$ là một cận trên h.k.n. vì $\{f>C\}=\bigcup_n\{f>C+\frac1n\}$.
+
+\section{Các kiểu hội tụ}
+Cho $f_n,f$ đo được, nhận giá trị hữu hạn.
+\begin{dn}\leavevmode
+\begin{itemize}[nosep]
+\item $f_n\to f$ \textbf{h.k.n.}: $\mu(\{f_n\not\to f\})=0$.
+\item \textbf{Đều}: $\sup_{x\in X}|f_n-f|\to0$. \textbf{Đều h.k.n.}: đều trên $X\sm N$ với $\mu(N)=0$.
+\item \textbf{Hầu đều}: $\forall\delta>0$ có $X_\delta$ với $\mu(X\sm X_\delta)<\delta$ và $f_n\to f$ đều trên $X_\delta$.
+\item \textbf{Theo độ đo} ($f_n\xrightarrow{\mu}f$): với mọi $\alpha>0$, $\mu(|f_n-f|\ge\alpha)\to0$.
+\end{itemize}
+\end{dn}
+
+\subsection{Hầu đều kéo theo h.k.n.}
+Chọn $X_k$ với $\mu(X\sm X_k)<1/k$ và hội tụ đều trên $X_k$. Dãy hội tụ trên $\bigcup X_k$, mà $\mu(X\sm\bigcup X_k)=0$. Hầu đều cũng kéo theo hội tụ theo độ đo: với $n$ lớn, $\{|f_n-f|\ge\alpha\}\subset X\sm X_\delta$.
+
+\subsection{H.k.n. kéo theo theo độ đo khi $\mu(X)<\infty$}
+\begin{dl}
+Nếu $\mu(X)<\infty$ và $f_n\to f$ h.k.n. thì $f_n\xrightarrow{\mu}f$.
+\end{dl}
+\begin{proof}
+Cho $\alpha>0$, chọn $1/N<\alpha$, đặt $E_n=\bigcup_{m\ge n}\{|f_m-f|\ge\frac1N\}$. Dãy $E_n$ giảm và $\bigcap E_n\subset\{f_n\not\to f\}$, nên $\mu(\bigcap E_n)=0$. Do $\mu(X)<\infty$: $\mu(E_n)\to0$. Mà $\{|f_n-f|\ge\alpha\}\subset E_n$.
+\end{proof}
+\begin{vd}
+Không bỏ được $\mu(X)<\infty$: trên $(\R,\cB(\R),\lambda)$, $f_n(x)=x/n\to0$ mọi nơi, nhưng $\lambda(|f_n|\ge1)=\lambda(\{|x|\ge n\})=\infty$.
+\end{vd}
+
+\subsection{Theo độ đo không kéo theo h.k.n.}
+\begin{vd}
+Trên $[0,1]$ với $\lambda$, đặt $f_{n,k}=\1_{[\frac{k-1}n,\frac kn]}$, $1\le k\le n$, và xếp thành dãy $g_m=f_{n,k}$ với $m=\frac{n(n-1)}2+k$. Với $0<\alpha\le1$: $\lambda(g_m\ge\alpha)=\frac1n\to0$, nên $g_m\xrightarrow{\lambda}0$. Nhưng mỗi $x$ thuộc ít nhất một đoạn và nằm ngoài một đoạn ở mọi tầng $n\ge3$, nên $\limsup g_m(x)=1$, $\liminf g_m(x)=0$: dãy không hội tụ tại điểm nào.
+\end{vd}
+
+\subsection{Định lý Riesz}
+\begin{dl}[Riesz]
+Nếu $f_n\xrightarrow{\mu}f$ thì có dãy con $f_{n_k}\to f$ hầu đều, do đó h.k.n.
+\end{dl}
+\begin{proof}
+Chọn $n_k$ tăng sao cho $\mu(E_k)<2^{-k}$, trong đó $E_k=\{|f_{n_k}-f|\ge2^{-k}\}$. Cho $\delta>0$, chọn $K$ với $2^{1-K}<\delta$ và đặt $X_\delta=X\sm\bigcup_{k\ge K}E_k$. Thì $\mu(X\sm X_\delta)\le\sum_{k\ge K}2^{-k}=2^{1-K}<\delta$, và trên $X_\delta$ ta có $|f_{n_k}-f|<2^{-k}$ với mọi $k\ge K$, tức hội tụ đều.
+\end{proof}
+
+\end{document}
